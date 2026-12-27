@@ -1785,10 +1785,6 @@
       return diff > 0 ? diff : 1;
     }
 
-    const DOUBLE_SUITE_PROMO_END = '2026-12-28';
-    const DOUBLE_SUITE_PROMO_RATE = 2200;
-    const DOUBLE_SUITE_AFTER_RATE = 3000;
-
     function getNightRate(room, dateStr) {
       return Number(room ? room.rateEGP : 0) || 0;
     }
@@ -2013,21 +2009,25 @@
 
 
     // ==================== LIVE PRICES SYNC (GOOGLE SHEETS) ====================
+    let __pricesSyncing = false;
     async function loadLivePricesFromSheet() {
       const baseUrl = (state.config && state.config.bookingWebhookUrl || '').trim();
-      if (!baseUrl) return;
+      if (!baseUrl || __pricesSyncing) return;
+      __pricesSyncing = true;
       const sep = baseUrl.includes('?') ? '&' : '?';
+      const url = `${baseUrl}${sep}action=prices&t=${Date.now()}`;
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 12000);
+      const timer = setTimeout(() => controller.abort(), 15000);
       try {
-        // Simple GET with timestamp cache-buster (avoids CORS preflight issues on Google Apps Script)
-        const res = await fetch(`${baseUrl}${sep}action=prices&t=${Date.now()}`, {
+        const res = await fetch(url, {
           method: 'GET',
           redirect: 'follow',
+          credentials: 'omit',
           signal: controller.signal
         });
-        if (!res.ok) return;
-        const data = await res.json();
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const text = await res.text();
+        const data = JSON.parse(text);
         if (!data || !data.ok) return;
         let changed = false;
         if (data.rooms && typeof data.rooms === 'object') {
@@ -2063,11 +2063,13 @@
           renderRooms();
           if (typeof renderMultiRoomBar === 'function') renderMultiRoomBar();
           if (typeof updateBookingSummary === 'function') updateBookingSummary();
+          showToast(state.lang === 'ar' ? 'تم تحديث الأسعار المباشرة' : 'Live prices updated');
         }
       } catch (e) {
-        // Fallback silently to built-in default prices
+        console.warn('[2Rest] Live price sync skipped:', e && e.message ? e.message : e);
       } finally {
         clearTimeout(timer);
+        __pricesSyncing = false;
       }
     }
 
@@ -3041,6 +3043,7 @@
       initLightboxControls();
       applyLanguage();
       loadLivePricesFromSheet();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) loadLivePricesFromSheet(); });
     });
   </script>
 </body>
