@@ -914,49 +914,69 @@
           <span data-i18n="vWaNote">الحجز قيد الانتظار حتى ترسل هذا الفاوتشر عبر واتساب الفندق ويصلك الرد بالتأكيد من الاستقبال.</span>
         </div>
       </div>
-<!-- صندوق تعليمات الديبوزت لتأكيد الحجز -->
-<div class="px-6 pb-4">
-  <div class="p-3.5 rounded-2xl border border-amber-200 bg-amber-50/70 text-navy space-y-2.5">
-    <div class="flex items-center gap-2 text-xs font-extrabold text-amber-900">
-      <span>لتأكيد الحجز يلزم تحويل عربون (ديبوزت) قيمة ليلتين عبر إحدى الطرق التالية:</span>
-    </div>
+<!-- بوابة الدفع البريميوم وتعليمات الديبوزت -->
+<div class="px-6 pb-5">
+  <div class="rounded-2xl border border-amber-300/60 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 text-white shadow-lg space-y-3">
 
-    <!-- إنستاباي -->
-    <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
-      <div class="min-w-0">
-        <div class="text-xs font-extrabold text-navy">إنستاباي (InstaPay)</div>
-        <div class="text-[11px] text-slate-600">باسم: <span class="font-bold">د/ إكرامي سمير</span> (ekramysamir@instapay)</div>
+    <!-- الهيدر -->
+    <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-2.5">
+      <div>
+        <div class="text-[10px] font-bold tracking-wider uppercase text-amber-300">2Rest Hotel · Payment Gate</div>
+        <h4 class="text-sm font-extrabold text-white mt-0.5">بوابة تأكيد الحجز ودفع العربون (ليلتان)</h4>
       </div>
-      <a href="https://ipn.eg/S/ekramysamir/instapay/5EYLCW" target="_blank" rel="noopener"
-         class="shrink-0 px-3 py-1.5 rounded-lg bg-purple-700 hover:bg-purple-800 text-white text-[11px] font-bold">
-        الدفع عبر InstaPay
-      </a>
+      <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-[10px] font-bold text-amber-300">
+        آمن ومباشر
+      </span>
     </div>
 
-    <!-- فودافون كاش -->
-    <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
-      <div class="min-w-0">
-        <div class="text-xs font-extrabold text-navy">فودافون كاش (Vodafone Cash)</div>
-        <div class="text-[11px] text-slate-600">الاسم الذي يظهر عند التحويل: <span class="font-extrabold">حبيبة إكرامي</span></div>
+    <!-- تنبيه انتظار تأكيد الريسيبشن -->
+    <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100 text-[11px] font-bold leading-relaxed">
+      <span class="text-base leading-none">⏳</span>
+      <span>تنبيه مهم جداً: يُرجى <span class="text-amber-300 underline">عدم تحويل أي أموال</span> إلا بعد تأكيد التواريخ وتوافر الغرف مع الريسيبشن عبر الواتساب أولاً.</span>
+    </div>
+
+    <!-- وسائل الدفع -->
+    <div class="space-y-2">
+      <!-- InstaPay -->
+      <div class="flex items-center justify-between gap-2 bg-white/5 hover:bg-white/10 transition p-2.5 rounded-xl border border-white/10">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-white">إنستاباي · InstaPay</div>
+          <div class="text-[11px] text-slate-300 truncate">باسم: <span class="text-white font-bold">د/ إكرامي سمير</span> · ekramysamir@instapay</div>
+        </div>
+        <a href="https://ipn.eg/S/ekramysamir/instapay/5EYLCW" target="_blank" rel="noopener"
+           class="shrink-0 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold shadow">
+          ادفع الآن
+        </a>
       </div>
-      <a href="https://vf.eg/vfcash?id=mt&qrId=Eg0rX1" target="_blank" rel="noopener"
-         class="shrink-0 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold">
-        الدفع عبر فودافون كاش
-      </a>
+
+      <!-- Vodafone Cash -->
+      <div class="flex items-center justify-between gap-2 bg-white/5 hover:bg-white/10 transition p-2.5 rounded-xl border border-white/10">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-white">فودافون كاش · Vodafone Cash</div>
+          <div class="text-[11px] text-slate-300 truncate">الاسم الظاهر عند التحويل: <span class="text-white font-bold">حبيبة إكرامي</span></div>
+        </div>
+        <a href="https://vf.eg/vfcash?id=mt&qrId=Eg0rX1" target="_blank" rel="noopener"
+           class="shrink-0 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold shadow">
+          ادفع الآن
+        </a>
+      </div>
+
+      <!-- التحويل البنكي -->
+      <div class="flex items-center justify-between gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
+        <div class="min-w-0">
+          <div class="text-xs font-extrabold text-white">تحويل بنكي · Bank Transfer</div>
+          <div class="text-[11px] text-slate-300">باسم: <span class="text-white font-bold">د/ إكرامي سمير</span></div>
+        </div>
+        <span class="shrink-0 px-2.5 py-1 rounded-lg bg-white/10 text-[10px] font-semibold text-slate-200">
+          تُرسل البيانات بالتأكيد
+        </span>
+      </div>
     </div>
 
-    <!-- الحساب البنكي -->
-    <div class="bg-white p-2.5 rounded-xl border border-slate-200">
-      <div class="text-xs font-extrabold text-navy">تحويل بنكي</div>
-      <div class="text-[11px] text-slate-700 mt-0.5">باسم: <span class="font-extrabold">د/ إكرامي سمير</span></div>
-    </div>
-
-    <!-- تنبيه مهم -->
-    <div class="p-2 rounded-lg bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-800 leading-relaxed">
-      تنبيه هام: يجب التأكد من أن الاسم المحوَّل إليه مطابق للأسماء الموضحة بالأعلى (<span class="underline">د/ إكرامي سمير</span> لإنستاباي والحساب البنكي، و<span class="underline">حبيبة إكرامي</span> لفودافون كاش) لضمان تأكيد الحجز.
-    </div>
-  </div>
-</div>
+    <!-- تنبيه تطابق الاسم -->
+    <div class="text-[10.5px] text-rose-200 bg-rose-500/15 border border-rose-400/30 rounded-lg px-2.5 py-2 leading-relaxed">
+      <span class="font-extrabold">تأكد من الاسم قبل التحويل:</span> يجب أن يظهر <span class="font-bold text-white">د/ إكرامي سمير</span> لإنستاباي والحساب البنكي، و<span class="font-bold text-white">حبيبة إكرامي</span> لفودافون كاش.
+    </d
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap gap-2.5 justify-between items-center no-print">
         <div class="flex flex-wrap gap-2">
           <button id="btn-print-voucher" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-tealbrand text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
@@ -2769,7 +2789,16 @@ const totalEGP = Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + sh
             `• طريقة الدفع: ${t().payLabels[r.payment] || r.payment}`,
             r.notes ? `• ملاحظات/طلبات خاصة: ${r.notes}` : null,
             ``,
-            `يرجى مراجعة التفاصيل والرد بتأكيد الحجز، شكراً لكم.`
+`يرجى تأكيد توافر التواريخ أولاً.`,
+``,
+`⚠️ *تنبيه هام:* يُرجى عدم تحويل أي أموال قبل تأكيد التواريخ مع الريسيبشن.`,
+``,
+`💳 *بعد التأكيد — روابط دفع العربون (ليلتان):*`,
+`• إنستاباي (باسم د/ إكرامي سمير): https://ipn.eg/S/ekramysamir/instapay/5EYLCW`,
+`• فودافون كاش (باسم حبيبة إكرامي): https://vf.eg/vfcash?id=mt&qrId=Eg0rX1`,
+`• تحويل بنكي: باسم د/ إكرامي سمير`,
+``,
+`(تأكد من تطابق الاسم الموضَّح أعلاه عند التحويل)`
           ].filter(line => line !== null).join('\n')
         : [
             `Hello 2Rest Hotel, I request confirmation for the following booking:`,
