@@ -2547,7 +2547,10 @@ const bkCheckIn = (document.getElementById('bk-checkin') && document.getElementB
       const breakfast = document.getElementById('addon-breakfast').checked;
       const shuttle = document.getElementById('addon-shuttle').checked;
 
-      const baseRoomTotal = stats.nightlyBaseEGP * nights;
+const baseRoomTotal = state.rooms.reduce((sum, rm) => {
+  const qty = Number(state.roomCart[rm.id]) || 0;
+  return qty > 0 ? sum + qty * getRoomStayTotal_(rm, checkIn, nights) : sum;
+}, 0);
       const discount = baseRoomTotal * (state.config.directDiscountPct / 100);
       const breakfastTotal = breakfast ? (state.config.breakfastFee * guests * nights) : 0;
       const shuttleTotal = shuttle ? state.config.shuttleFee : 0;
