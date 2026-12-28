@@ -2847,7 +2847,7 @@ a.remove();
       if (!r) return;
       state.activeVoucherId = voucherId;
       const room = getRoomById(r.roomId);
-updatePaymentGate_(r);
+//updatePaymentGate_(r);
       document.getElementById('v-code').textContent = r.id;
       const badge = document.getElementById('v-status-badge');
       badge.className = `inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getStatusBadgeClass(r.status)}`;
