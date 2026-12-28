@@ -2676,7 +2676,7 @@ roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: nights > 0 ? Math.r
       const discountEGP = Math.round(roomSubtotalEGP * (discountPct / 100));
       const breakfastEGP = r.breakfast ? Math.round((Number(state.config.breakfastFee) || 0) * (Number(r.guests) || 1) * nights) : 0;
       const shuttleEGP = r.shuttle ? Math.round(Number(state.config.shuttleFee) || 0) : 0;
-      const totalEGP = Number(r.totalEGP) || Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + shuttleEGP);
+const totalEGP = Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + shuttleEGP);
       const roomsSummary = roomEntries.map(e => `${e.qty} × ${e.name} (${formatMoney(e.rateEGP)}/${isAr ? 'ليلة' : 'night'})`).join(' + ');
 
       return { nights, totalRoomsCount, roomEntries, roomsSummary, roomSubtotalEGP, discountPct, discountEGP, breakfastEGP, shuttleEGP, totalEGP };
