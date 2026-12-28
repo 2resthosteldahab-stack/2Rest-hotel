@@ -2030,6 +2030,10 @@
         const data = JSON.parse(text);
         if (!data || !data.ok) return;
         let changed = false;
+        if (Array.isArray(data.seasonalPrices)) {
+  state.seasonalPrices = data.seasonalPrices;
+  changed = true;
+}
         if (data.rooms && typeof data.rooms === 'object') {
           state.rooms.forEach(room => {
             const nextRate = Number(data.rooms[room.id]);
@@ -2621,6 +2625,25 @@
       const isAr = lang === 'ar';
       const roomEntries = [];
       let totalRoomsCount = 0;
+      function getRoomStayTotal_(rm, checkInStr, nightsCount) {
+  const seasonal = Array.isArray(state.seasonalPrices) ? state.seasonalPrices : [];
+  if (!checkInStr || !seasonal.length) return rm.rateEGP * nightsCount;
+
+  const baseDate = new Date(checkInStr + 'T00:00:00');
+  const roomKey = String(rm.id || '').toLowerCase();
+  let total = 0;
+
+  for (let i = 0; i < nightsCount; i++) {
+    const d = new Date(baseDate);
+    d.setDate(d.getDate() + i);
+    const iso = d.toISOString().slice(0, 10);
+
+    const match = seasonal.find(s => iso >= s.startDate && iso <= s.endDate);
+    const nightRate = (match && Number(match[roomKey]) > 0) ? Number(match[roomKey]) : rm.rateEGP;
+    total += nightRate;
+  }
+  return total;
+}
       let roomSubtotalEGP = 0;
 
       if (r.roomsMap && typeof r.roomsMap === 'object' && Object.keys(r.roomsMap).length > 0) {
@@ -2628,7 +2651,7 @@
           const count = Number(qty) || 0;
           if (count <= 0) return;
           const rm = getRoomById(rid);
-          const lineTotal = rm.rateEGP * count * nights;
+         const lineTotal = getRoomStayTotal_(rm, r.checkIn, nights) * count;
           totalRoomsCount += count;
           roomSubtotalEGP += lineTotal;
           roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: rm.rateEGP, lineTotalEGP: lineTotal });
@@ -2638,7 +2661,7 @@
       if (!roomEntries.length) {
         const rm = getRoomById(r.roomId);
         const count = Number(r.totalRooms || r.roomCount) || 1;
-        const lineTotal = rm.rateEGP * count * nights;
+        const lineTotal = getRoomStayTotal_(rm, r.checkIn, nights) * count;
         totalRoomsCount = count;
         roomSubtotalEGP = lineTotal;
         roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: rm.rateEGP, lineTotalEGP: lineTotal });
