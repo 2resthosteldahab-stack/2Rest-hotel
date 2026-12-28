@@ -2629,7 +2629,7 @@
   const seasonal = Array.isArray(state.seasonalPrices) ? state.seasonalPrices : [];
   if (!checkInStr || !seasonal.length) return rm.rateEGP * nightsCount;
 
-  const baseDate = new Date(checkInStr + 'T00:00:00');
+  const baseDate = new Date(checkInStr + 'T12:00:00');
   const roomKey = String(rm.id || '').toLowerCase();
   let total = 0;
 
