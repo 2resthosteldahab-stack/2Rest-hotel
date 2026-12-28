@@ -2444,13 +2444,17 @@
       syncModalRoomsCount();
       const box = document.getElementById('bk-rooms-editor');
       if (!box) return;
+const bkCheckIn = (document.getElementById('bk-checkin') && document.getElementById('bk-checkin').value) || state.searchCheckIn;
+      const bkCheckOut = (document.getElementById('bk-checkout') && document.getElementById('bk-checkout').value) || state.searchCheckOut;
+      const bkNights = Math.max(1, calcNights(bkCheckIn, bkCheckOut));
       box.innerHTML = state.rooms.map(room => {
         const q = Number(state.roomCart[room.id]) || 0;
+        const avgRate = Math.round(getRoomStayTotal_(room, bkCheckIn, bkNights) / bkNights);
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${q > 0 ? 'border-tealbrand bg-tealbrand-soft/40' : 'border-slate-200 bg-white'}">
             <div class="min-w-0">
               <div class="text-xs font-bold text-navy truncate">${room.name[state.lang]}</div>
-              <div class="text-[10px] text-slate-500 num">${formatMoney(room.rateEGP)} · ${state.lang === 'ar' ? `سعة ${room.maxGuests}` : `fits ${room.maxGuests}`}</div>
+              <div class="text-[10px] text-slate-500 num">${formatMoney(avgRate)} · ${state.lang === 'ar' ? `سعة ${room.maxGuests}` : `fits ${room.maxGuests}`}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               <button type="button" data-bk-room="${room.id}" data-bk-delta="-1" class="bk-qty-btn w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-navy font-extrabold text-sm flex items-center justify-center">−</button>
