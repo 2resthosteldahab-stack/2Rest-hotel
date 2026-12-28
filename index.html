@@ -1663,7 +1663,7 @@
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
         const saved = JSON.parse(raw);
-        if (saved.config) state.config = { ...DEFAULT_CONFIG, ...saved.config, whatsappNumber: saved.config.whatsappNumber || DEFAULT_CONFIG.whatsappNumber, bookingWebhookUrl: saved.config.bookingWebhookUrl || DEFAULT_CONFIG.bookingWebhookUrl };
+        if (saved.config) state.config = { ...DEFAULT_CONFIG, ...saved.config, whatsappNumber: saved.config.whatsappNumber || DEFAULT_CONFIG.whatsappNumber, bookingWebhookUrl: DEFAULT_CONFIG.bookingWebhookUrl };
         if (Array.isArray(saved.rooms) && saved.rooms.length) {
           state.rooms = DEFAULT_ROOMS.map(def => {
             const match = saved.rooms.find(r => r.id === def.id);
@@ -2619,12 +2619,6 @@
       }
       return { nights, guests, breakfast, shuttle, grand, stats };
     }
-
-    function getAccurateBookingBreakdown(r, lang) {
-      const nights = calcNights(r.checkIn, r.checkOut);
-      const isAr = lang === 'ar';
-      const roomEntries = [];
-      let totalRoomsCount = 0;
       function getRoomStayTotal_(rm, checkInStr, nightsCount) {
   const seasonal = Array.isArray(state.seasonalPrices) ? state.seasonalPrices : [];
   if (!checkInStr || !seasonal.length) return rm.rateEGP * nightsCount;
@@ -2644,6 +2638,12 @@
   }
   return total;
 }
+    function getAccurateBookingBreakdown(r, lang) {
+      const nights = calcNights(r.checkIn, r.checkOut);
+      const isAr = lang === 'ar';
+      const roomEntries = [];
+      let totalRoomsCount = 0;
+
       let roomSubtotalEGP = 0;
 
       if (r.roomsMap && typeof r.roomsMap === 'object' && Object.keys(r.roomsMap).length > 0) {
@@ -2654,7 +2654,7 @@
          const lineTotal = getRoomStayTotal_(rm, r.checkIn, nights) * count;
           totalRoomsCount += count;
           roomSubtotalEGP += lineTotal;
-          roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: rm.rateEGP, lineTotalEGP: lineTotal });
+roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: nights > 0 ? Math.round(lineTotal / (nights * count)) : rm.rateEGP, lineTotalEGP: lineTotal });
         });
       }
 
@@ -2664,7 +2664,7 @@
         const lineTotal = getRoomStayTotal_(rm, r.checkIn, nights) * count;
         totalRoomsCount = count;
         roomSubtotalEGP = lineTotal;
-        roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: rm.rateEGP, lineTotalEGP: lineTotal });
+roomEntries.push({ name: rm.name[lang], qty: count, rateEGP: nights > 0 ? Math.round(lineTotal / (nights * count)) : rm.rateEGP, lineTotalEGP: lineTotal });
       }
 
       const discountPct = Number(state.config.directDiscountPct) || 0;
