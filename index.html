@@ -2820,7 +2820,16 @@ const totalEGP = Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + sh
             `• Payment Method: ${t().payLabels[r.payment] || r.payment}`,
             r.notes ? `• Special Requests: ${r.notes}` : null,
             ``,
-            `Please review and reply with booking confirmation. Thank you!`
+`Please confirm date availability first.`,
+``,
+`⚠️ *Important Notice:* Please do NOT transfer any money before confirming the dates with reception.`,
+``,
+`💳 *After confirmation — Deposit payment links (2 nights):*`,
+`• InstaPay (Name: Dr. Ekramy Samir): https://ipn.eg/S/ekramysamir/instapay/5EYLCW`,
+`• Vodafone Cash (Name: Habiba Ekramy): https://vf.eg/vfcash?id=mt&qrId=Eg0rX1`,
+`• Bank Transfer: Name: Dr. Ekramy Samir`,
+``,
+`(Please ensure the recipient name matches the one shown above when transferring)`
           ].filter(line => line !== null).join('\n');
 
       const url = `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`;
@@ -2832,7 +2841,7 @@ const totalEGP = Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + sh
       if (!r) return;
       state.activeVoucherId = voucherId;
       const room = getRoomById(r.roomId);
-
+updatePaymentGate_(r);
       document.getElementById('v-code').textContent = r.id;
       const badge = document.getElementById('v-status-badge');
       badge.className = `inline-block mt-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold ${getStatusBadgeClass(r.status)}`;
