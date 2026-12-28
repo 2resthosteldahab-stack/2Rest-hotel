@@ -2628,7 +2628,8 @@ const bkCheckIn = (document.getElementById('bk-checkin') && document.getElementB
   if (!checkInStr || !seasonal.length) return rm.rateEGP * nightsCount;
 
   const baseDate = new Date(checkInStr + 'T12:00:00');
-  const roomKey = String(rm.id || '').toLowerCase();
+const rawId = String(rm.id || '').toLowerCase();
+const roomKey = rawId.includes('suite') ? 'suite' : rawId.includes('roof') ? 'roof' : rawId;
   let total = 0;
 
   for (let i = 0; i < nightsCount; i++) {
