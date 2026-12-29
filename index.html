@@ -1035,33 +1035,7 @@ html, body {
 
 
 
-  <!-- ==================== FULL-SCREEN PHOTO LIGHTBOX MODAL ==================== -->
-  <div id="lightbox-modal" class="fixed inset-0 z-[90] hidden flex-col bg-slate-950/95 backdrop-blur-md no-print" role="dialog" aria-modal="true" aria-label="Photo Viewer">
-    <!-- Top bar -->
-    <div class="relative z-30 flex items-center justify-between px-4 sm:px-6 py-3.5 text-white border-b border-white/10 shrink-0">
-      <div class="min-w-0">
-        <div id="lb-title" class="text-sm sm:text-base font-extrabold truncate"></div>
-        <div id="lb-counter" class="text-xs text-slate-300 num mt-0.5"></div>
-      </div>
-      <button type="button" id="lb-close" aria-label="Close" style="touch-action:manipulation" class="relative z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 active:scale-95 text-white flex items-center justify-center transition-all shrink-0 cursor-pointer">
-        <i data-lucide="x" class="w-6 h-6 pointer-events-none"></i>
-      </button>
-    </div>
 
-    <!-- Main Image Area -->
-    <div id="lb-stage" class="relative flex-1 flex items-center justify-center p-2 sm:p-6 overflow-hidden select-none">
-      <button type="button" id="lb-prev" aria-label="Previous photo" class="absolute start-2 sm:start-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center shadow-lg transition-all active:scale-95">
-        <i data-lucide="chevron-right" class="w-6 h-6"></i>
-      </button>
-      <img id="lb-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl transition-opacity duration-200" />
-      <button type="button" id="lb-next" aria-label="Next photo" class="absolute end-2 sm:end-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center shadow-lg transition-all active:scale-95">
-        <i data-lucide="chevron-left" class="w-6 h-6"></i>
-      </button>
-    </div>
-
-    <!-- Thumbnails Strip -->
-    <div id="lb-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-3 border-t border-white/10 bg-black/40 shrink-0 justify-start sm:justify-center"></div>
-  </div>
 
   <!-- ==================== PRIVACY POLICY MODAL ==================== -->
   <div id="privacy-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
@@ -3174,5 +3148,32 @@ if (mobNav) mobNav.style.display = 'none';
       <span class="text-[10px]" data-i18n="mobWhatsApp">واتساب</span>
     </a>
   </nav>
+        <!-- ==================== FULL-SCREEN PHOTO LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[90] hidden flex-col bg-slate-950/95 backdrop-blur-md no-print" role="dialog" aria-modal="true" aria-label="Photo Viewer">
+    <!-- Top bar -->
+    <div class="relative z-30 flex items-center justify-between px-4 sm:px-6 py-3.5 text-white border-b border-white/10 shrink-0">
+      <div class="min-w-0">
+        <div id="lb-title" class="text-sm sm:text-base font-extrabold truncate"></div>
+        <div id="lb-counter" class="text-xs text-slate-300 num mt-0.5"></div>
+      </div>
+      <button type="button" id="lb-close" aria-label="Close" style="touch-action:manipulation" class="relative z-30 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 active:scale-95 text-white flex items-center justify-center transition-all shrink-0 cursor-pointer">
+        <i data-lucide="x" class="w-6 h-6 pointer-events-none"></i>
+      </button>
+    </div>
+
+    <!-- Main Image Area -->
+    <div id="lb-stage" class="relative flex-1 flex items-center justify-center p-2 sm:p-6 overflow-hidden select-none">
+      <button type="button" id="lb-prev" aria-label="Previous photo" class="absolute start-2 sm:start-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center shadow-lg transition-all active:scale-95">
+        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+      </button>
+      <img id="lb-img" src="" alt="" class="max-h-full max-w-full object-contain rounded-xl shadow-2xl transition-opacity duration-200" />
+      <button type="button" id="lb-next" aria-label="Next photo" class="absolute end-2 sm:end-5 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center shadow-lg transition-all active:scale-95">
+        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- Thumbnails Strip -->
+    <div id="lb-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-3 border-t border-white/10 bg-black/40 shrink-0 justify-start sm:justify-center"></div>
+  </div>
 </body>
 </html>
