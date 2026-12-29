@@ -1030,7 +1030,7 @@
   </a>
 
   <!-- Mobile Bottom Navigation Bar (Phone App UX) -->
-  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-10 bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
     <button data-mob="home" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-navy font-bold">
       <i data-lucide="home" class="w-5 h-5"></i>
       <span class="text-[10px]" data-i18n="mobHome">الرئيسية</span>
@@ -2845,6 +2845,8 @@ a.remove();
     function openVoucherModal(voucherId) {
       const r = state.reservations.find(x => x.id === voucherId);
       if (!r) return;
+      const mobNav = document.getElementById('mobile-bottom-nav');
+if (mobNav) mobNav.style.display = 'none';
       state.activeVoucherId = voucherId;
       const room = getRoomById(r.roomId);
 //updatePaymentGate_(r);
@@ -3118,6 +3120,8 @@ a.remove();
       document.getElementById('close-voucher-modal').addEventListener('click', () => {
         document.getElementById('voucher-modal').classList.add('hidden');
         document.getElementById('voucher-modal').classList.remove('flex');
+        const mobNav = document.getElementById('mobile-bottom-nav');
+    if (mobNav) mobNav.style.display = '';
       });
 
       document.getElementById('btn-print-voucher').addEventListener('click', () => window.print());
