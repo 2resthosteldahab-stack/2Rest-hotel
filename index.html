@@ -2780,6 +2780,7 @@ a.remove();
       const mobNav = document.getElementById('mobile-bottom-nav');
 if (mobNav) mobNav.style.display = 'none';
       state.activeVoucherId = voucherId;
+      try { localStorage.setItem('2rest_open_voucher', JSON.stringify({ id: voucherId, at: Date.now() })); } catch (e) {}
       const room = getRoomById(r.roomId);
 //updatePaymentGate_(r);
       document.getElementById('v-code').textContent = r.id;
@@ -3063,6 +3064,7 @@ if (mobNav) mobNav.style.display = 'none';
 
       // Voucher Modal Events
       document.getElementById('close-voucher-modal').addEventListener('click', () => {
+        try { localStorage.removeItem('2rest_open_voucher'); } catch (e) {}
         document.getElementById('voucher-modal').classList.add('hidden');
         document.getElementById('voucher-modal').classList.remove('flex');
         syncScrollLock_();
@@ -3111,6 +3113,13 @@ if (mobNav) mobNav.style.display = 'none';
       if (privModal) privModal.addEventListener('click', (e) => { if (e.target === privModal) closePriv(); });
 
       initLightboxControls();
+      // إعادة فتح الفاوتشر إذا أعاد المتصفح تحميل الصفحة بعد الرجوع من واتساب
+      setTimeout(() => {
+        try {
+          const v = JSON.parse(localStorage.getItem('2rest_open_voucher'));
+          if (v && Date.now() - v.at < 24 * 3600000) openVoucherModal(v.id);
+        } catch (e) {}
+      }, 0);
       applyLanguage();
       loadLivePricesFromSheet();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) loadLivePricesFromSheet(); });
