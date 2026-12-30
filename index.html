@@ -2196,7 +2196,7 @@ html, body {
                   ? (state.lang === 'ar' ? 'مكتمل' : 'Sold out')
                   : (state.lang === 'ar' ? `متاح ${availInfo.available} من ${availInfo.limit}` : `${availInfo.available}/${availInfo.limit} left`)}
               </span>
-              <span class="${state.config.directDiscountPct > 0 ? '' : 'hidden'} absolute bottom-3 end-3 bg-tealbrand text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
+              <span class="absolute bottom-3 end-3 bg-tealbrand text-white text-[11px] font-bold px-2.5 py-1 rounded-full shadow-sm">
                 ${state.config.directDiscountPct > 0
                   ? `-${state.config.directDiscountPct}% ${state.lang === 'ar' ? 'مباشر' : 'Direct'}`
                   : (state.lang === 'ar' ? 'حجز مباشر طوال العام' : 'Year-round Direct Rate')}
@@ -2224,7 +2224,7 @@ html, body {
 
               <div class="mt-auto pt-5 border-t border-slate-100 flex items-end justify-between gap-3">
                 <div>
-                  <div class="${state.config.directDiscountPct > 0 ? '' : 'hidden'} text-[11px] text-slate-400 line-through num">${formatMoney(avgNightBase)}</div>
+                  <div class="text-[11px] text-slate-400 line-through num">${formatMoney(avgNightBase)}</div>
                   <div class="text-xl font-extrabold text-navy num leading-none mt-0.5">${formatMoney(directNight)}</div>
                   <div class="text-[11px] text-slate-500 mt-1">
                     ${t().perNight} · <strong class="text-navy num">${formatMoney(totalStay)}</strong> (${nights} ${state.lang === 'ar' ? 'ليالٍ' : 'n'})
@@ -2780,7 +2780,6 @@ a.remove();
       const mobNav = document.getElementById('mobile-bottom-nav');
 if (mobNav) mobNav.style.display = 'none';
       state.activeVoucherId = voucherId;
-      try { localStorage.setItem('2rest_open_voucher', JSON.stringify({ id: voucherId, at: Date.now() })); } catch (e) {}
       const room = getRoomById(r.roomId);
 //updatePaymentGate_(r);
       document.getElementById('v-code').textContent = r.id;
@@ -3064,12 +3063,11 @@ if (mobNav) mobNav.style.display = 'none';
 
       // Voucher Modal Events
       document.getElementById('close-voucher-modal').addEventListener('click', () => {
-        try { localStorage.removeItem('2rest_open_voucher'); } catch (e) {}
         document.getElementById('voucher-modal').classList.add('hidden');
         document.getElementById('voucher-modal').classList.remove('flex');
         syncScrollLock_();
         const mobNav = document.getElementById('mobile-bottom-nav');
-    if (mobNav) mobNav.style.display = 'flex';
+    if (mobNav) mobNav.style.display = '';
       });
 
       document.getElementById('btn-print-voucher').addEventListener('click', () => window.print());
@@ -3113,20 +3111,13 @@ if (mobNav) mobNav.style.display = 'none';
       if (privModal) privModal.addEventListener('click', (e) => { if (e.target === privModal) closePriv(); });
 
       initLightboxControls();
-      // إعادة فتح الفاوتشر إذا أعاد المتصفح تحميل الصفحة بعد الرجوع من واتساب
-      setTimeout(() => {
-        try {
-          const v = JSON.parse(localStorage.getItem('2rest_open_voucher'));
-          if (v && Date.now() - v.at < 24 * 3600000) openVoucherModal(v.id);
-        } catch (e) {}
-      }, 0);
       applyLanguage();
       loadLivePricesFromSheet();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) loadLivePricesFromSheet(); });
     });
   </script>
         <!-- Mobile Bottom Navigation Bar (Phone App UX) -->
-<nav id="mobile-bottom-nav" data-fixed="1" style="position:fixed !important; bottom:0 !important; left:0 !important; right:0 !important; z-index:9990 !important; display:flex;" class="flex flex-row bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 items-center justify-around shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
+<nav id="mobile-bottom-nav" style="position:fixed !important; bottom:0 !important; left:0 !important; right:0 !important; z-index:9990 !important; display:flex;" class="bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 items-center justify-around shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
     <button data-mob="home" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-navy font-bold">
       <i data-lucide="home" class="w-5 h-5"></i>
       <span class="text-[10px]" data-i18n="mobHome">الرئيسية</span>
