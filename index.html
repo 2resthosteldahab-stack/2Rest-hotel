@@ -248,7 +248,7 @@ html, body {
 <body class="antialiased selection:bg-tealbrand selection:text-white">
 
   <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-navy text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/10 text-sm font-medium max-w-md w-[calc(100%-2rem)] justify-center transition-all">
+  <div id="toast" style="z-index:10000" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-navy text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/10 text-sm font-medium max-w-md w-[calc(100%-2rem)] justify-center transition-all">
     <i data-lucide="check-circle-2" class="w-4 h-4 text-tealbrand-light shrink-0"></i>
     <span id="toast-msg"></span>
   </div>
@@ -682,7 +682,7 @@ html, body {
   </main>
 
   <!-- ==================== BOOKING MODAL ==================== -->
-  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop overflow-y-auto">
+  <div id="booking-modal" style="z-index:9995" class="fixed inset-0 hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-2xl w-full overflow-hidden sm:my-auto animate-fade max-h-[92vh] flex flex-col">
       <!-- Modal Header -->
       <div class="px-6 py-4 bg-navy text-white flex items-center justify-between shrink-0">
