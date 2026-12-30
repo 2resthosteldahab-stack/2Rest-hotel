@@ -242,7 +242,13 @@ html, body {
         scroll-behavior: auto !important;
       }
     }
-
+/* إخفاء الشريط السفلي أول ما أي نافذة حجز أو فاوتشر تفتح */
+body:has(.modal-backdrop:not(.hidden)) nav.fixed,
+body:has(.modal-backdrop:not(.hidden)) #bottom-nav,
+body:has(.modal-backdrop:not(.hidden)) .bottom-nav {
+  display: none !important;
+}
+    
   </style>
 </head>
 <body class="antialiased selection:bg-tealbrand selection:text-white">
