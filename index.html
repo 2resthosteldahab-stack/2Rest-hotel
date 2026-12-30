@@ -66,21 +66,15 @@ html, body {
   max-width: 100%;
   overflow-x: hidden;
 }
-/* رفع أي نافذة حجز أو تأكيد أو فاوتشر فوق كل عناصر الصفحة */
-div[id*="modal"],
-.modal-backdrop {
-  z-index: 999999 !important;
+/* تنسيق آمن للمودال والشريط */
+.modal-backdrop,
+div[role="dialog"] {
+  z-index: 90 !important;
 }
 
-/* إخفاء الشريط السفلي عند فتح أي نافذة */
-body.modal-open nav:has(.mob-nav-btn),
-body:has(div[id*="modal"]:not(.hidden)) nav:has(.mob-nav-btn),
-body:has(.modal-backdrop:not(.hidden)) nav:has(.mob-nav-btn) {
+body:has(.modal-backdrop:not(.hidden)) nav:has(.mob-nav-btn),
+body:has(div[role="dialog"]:not(.hidden)) nav:has(.mob-nav-btn) {
   display: none !important;
-  visibility: hidden !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-  transform: translateY(150%) !important;
 }
     
     img, svg, video { max-width: 100%; }
@@ -3197,30 +3191,17 @@ if (mobNav) mobNav.style.display = 'none';
   </div>
 <script>
   (function () {
-    const syncBottomNav = () => {
-      const bottomNav = document.querySelector('nav:has(.mob-nav-btn)');
-      if (!bottomNav) return;
-      const anyModalOpen = Array.from(
-        document.querySelectorAll('div[id*="modal"], .modal-backdrop')
-      ).some((el) => {
-        const s = getComputedStyle(el);
-        return !el.classList.contains('hidden') && s.display !== 'none' && s.visibility !== 'hidden';
-      });
-      if (anyModalOpen) {
-        bottomNav.style.setProperty('display', 'none', 'important');
-      } else {
-        bottomNav.style.removeProperty('display');
+    const handleNav = () => {
+      const modal = document.querySelector('.modal-backdrop:not(.hidden), div[role="dialog"]:not(.hidden)');
+      const nav = document.querySelector('nav:has(.mob-nav-btn)');
+      if (nav) {
+        nav.style.display = modal ? 'none' : '';
       }
     };
-
-    const observer = new MutationObserver(syncBottomNav);
-    observer.observe(document.body, {
-      attributes: true,
-      subtree: true,
-      attributeFilter: ['class', 'style']
-    });
-    window.addEventListener('load', syncBottomNav);
+    const observer = new MutationObserver(handleNav);
+    observer.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+    handleNav();
   })();
-</script>      
+</script>
 </body>
 </html>
