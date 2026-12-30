@@ -3203,5 +3203,28 @@ nav.style.setProperty('display', modal ? 'none' : 'flex', 'important');
     handleNav();
   })();
 </script>
+<script>
+  (function () {
+    const lockBackgroundScroll = () => {
+      const isModalOpen = document.querySelector(
+        '.modal-backdrop:not(.hidden), div[role="dialog"]:not(.hidden), div[id*="modal"]:not(.hidden)'
+      );
+      if (isModalOpen) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    };
+
+    const observer = new MutationObserver(lockBackgroundScroll);
+    observer.observe(document.body, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ['class', 'style']
+    });
+
+    lockBackgroundScroll();
+  })();
+</script>
 </body>
 </html>
