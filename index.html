@@ -3195,7 +3195,7 @@ if (mobNav) mobNav.style.display = 'none';
       const modal = document.querySelector('.modal-backdrop:not(.hidden), div[role="dialog"]:not(.hidden)');
       const nav = document.querySelector('nav:has(.mob-nav-btn)');
       if (nav) {
-        nav.style.display = modal ? 'none' : '';
+nav.style.setProperty('display', modal ? 'none' : 'flex', 'important');
       }
     };
     const observer = new MutationObserver(handleNav);
