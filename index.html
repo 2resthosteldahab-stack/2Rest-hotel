@@ -66,10 +66,21 @@ html, body {
   max-width: 100%;
   overflow-x: hidden;
 }
-/* إخفاء الشريط السفلي عند فتح أي نافذة حجز أو تأكيد أو فاوتشر */
+/* رفع أي نافذة حجز أو تأكيد أو فاوتشر فوق كل عناصر الصفحة */
+div[id*="modal"],
+.modal-backdrop {
+  z-index: 999999 !important;
+}
+
+/* إخفاء الشريط السفلي عند فتح أي نافذة */
+body.modal-open nav:has(.mob-nav-btn),
 body:has(div[id*="modal"]:not(.hidden)) nav:has(.mob-nav-btn),
 body:has(.modal-backdrop:not(.hidden)) nav:has(.mob-nav-btn) {
   display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(150%) !important;
 }
     
     img, svg, video { max-width: 100%; }
@@ -3184,6 +3195,32 @@ if (mobNav) mobNav.style.display = 'none';
     <!-- Thumbnails Strip -->
     <div id="lb-thumbs" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-4 py-3 border-t border-white/10 bg-black/40 shrink-0 justify-start sm:justify-center"></div>
   </div>
-      
+<script>
+  (function () {
+    const syncBottomNav = () => {
+      const bottomNav = document.querySelector('nav:has(.mob-nav-btn)');
+      if (!bottomNav) return;
+      const anyModalOpen = Array.from(
+        document.querySelectorAll('div[id*="modal"], .modal-backdrop')
+      ).some((el) => {
+        const s = getComputedStyle(el);
+        return !el.classList.contains('hidden') && s.display !== 'none' && s.visibility !== 'hidden';
+      });
+      if (anyModalOpen) {
+        bottomNav.style.setProperty('display', 'none', 'important');
+      } else {
+        bottomNav.style.removeProperty('display');
+      }
+    };
+
+    const observer = new MutationObserver(syncBottomNav);
+    observer.observe(document.body, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ['class', 'style']
+    });
+    window.addEventListener('load', syncBottomNav);
+  })();
+</script>      
 </body>
 </html>
