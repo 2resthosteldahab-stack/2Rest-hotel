@@ -66,8 +66,9 @@ html, body {
   max-width: 100%;
   overflow-x: hidden;
 }
-#voucher-modal:not(.hidden) ~ #mobile-bottom-nav,
-body:has(#voucher-modal:not(.hidden)) #mobile-bottom-nav {
+/* إخفاء الشريط السفلي عند فتح أي نافذة حجز أو تأكيد أو فاوتشر */
+body:has(div[id*="modal"]:not(.hidden)) nav:has(.mob-nav-btn),
+body:has(.modal-backdrop:not(.hidden)) nav:has(.mob-nav-btn) {
   display: none !important;
 }
     
