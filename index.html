@@ -246,6 +246,42 @@ html, body {
   </style>
 </head>
 <body class="antialiased selection:bg-tealbrand selection:text-white">
+<!-- أنيميشن اللوجو عند فتح الموقع -->
+<style>
+#splash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center}
+#splash-bg{position:absolute;inset:0;background:#F8F6F2}
+#splash-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;color:#0B253A;font-weight:800;font-size:28px;animation:splashIn .7s cubic-bezier(.2,.7,.2,1) both}
+#splash-logo svg{width:144px;height:144px}
+@keyframes splashIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+</style>
+<div id="splash" aria-hidden="true"><div id="splash-bg"></div><div id="splash-logo"></div></div>
+<script>
+(function () {
+  var s = document.getElementById('splash');
+  var done = function () { if (s) { s.remove(); s = null; var l = document.querySelector('#brand-btn svg'); if (l) l.style.visibility = ''; } };
+  var skip = false;
+  try { skip = !!localStorage.getItem('2rest_open_voucher') || matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (skip || !s.animate) return done();
+  setTimeout(done, 4000); // ضمان ألا تبقى الشاشة
+  document.addEventListener('DOMContentLoaded', function () {
+    var target = document.querySelector('#brand-btn svg'), box = document.getElementById('splash-logo');
+    if (!target) return done();
+    var big = target.cloneNode(true), name = document.createElement('span');
+    big.removeAttribute('class'); name.textContent = '2Rest Hotel';
+    box.append(big, name); target.style.visibility = 'hidden';
+    setTimeout(function () {
+      if (!s) return;
+      var a = big.getBoundingClientRect(), t = target.getBoundingClientRect();
+      var dx = t.left + t.width / 2 - (a.left + a.width / 2), dy = t.top + t.height / 2 - (a.top + a.height / 2);
+      var opt = { duration: 800, easing: 'cubic-bezier(.6,0,.2,1)', fill: 'forwards' };
+      name.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 250, fill: 'forwards' });
+      document.getElementById('splash-bg').animate([{ opacity: 1 }, { opacity: 0 }], opt);
+      big.animate([{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (t.width / a.width) + ')' }], opt).onfinish = done;
+    }, 1100);
+  });
+})();
+</script>
+
 
   <!-- Toast Notification -->
   <div id="toast" style="z-index:10000" class="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-[100] hidden items-center gap-2.5 bg-navy text-white px-5 py-3 rounded-2xl shadow-2xl border border-white/10 text-sm font-medium max-w-md w-[calc(100%-2rem)] justify-center transition-all">
