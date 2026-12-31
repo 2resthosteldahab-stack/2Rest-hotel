@@ -611,7 +611,7 @@ html, body {
                   <i data-lucide="log-out" class="w-4 h-4"></i>
                   <span data-i18n="polCheckOutLabel">تسجيل المغادرة (Check-out)</span>
                 </div>
-                <p class="text-sm text-slate-100" data-i18n="polCheckOutVal">حتى الساعة 1:00 ظهراً (13:00)</p>
+                <p class="text-sm text-slate-100" data-i18n="polCheckOutVal">حتى الساعة 11:00 صباحاً (11:00)</p>
               </div>
               <div class="bg-[#10304B] rounded-2xl p-4 border border-white/12">
                 <div class="flex items-center gap-2 text-sand font-bold text-sm mb-1.5">
@@ -763,16 +763,15 @@ html, body {
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPayment">طريقة الدفع المفضلة</label>
             <select id="bk-payment" class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-tealbrand focus:bg-white">
-              <option value="cash" data-i18n="payCash">الدفع نقداً عند الوصول (الاستقبال)</option>
-              <option value="instapay" data-i18n="payInsta">تحويل بنكي / InstaPay</option>
-              <option value="pending" data-i18n="payPending">تأكيد مبدئي والتواصل عبر واتساب</option>
+              <option value="instapay" data-i18n="payInsta">عربون ليلة InstaPay + الباقي عند الوصول</option>
+              <option value="vodafone" data-i18n="payVoda">عربون ليلة فودافون كاش + الباقي عند الوصول</option>
             </select>
           </div>
         </div>
 <!-- تنبيه مختصر بالديبوزت -->
 <div class="mt-2 p-2.5 rounded-xl border border-amber-200 bg-amber-50/80 text-[11px] font-bold text-amber-900 leading-relaxed">
-  لتأكيد الحجز يلزم تحويل عربون (ديبوزت) قيمة ليلتين عبر <span class="text-purple-800">InstaPay</span> أو <span class="text-red-700">فودافون كاش</span> أو <span class="text-navy">تحويل بنكي</span> — ستظهر لك روابط التحويل وبيانات الحساب كاملةً في الفاوتشر بعد الضغط على تأكيد.
-</div>
+  لتأكيد الحجز يلزم تحويل عربون قيمة <u>ليلة واحدة</u> بالوسيلة التي تختارها، والباقي عند الوصول. لا تحوّل أي مبلغ قبل تأكيد التوافر على واتساب.
+          </div>
         <!-- Optional Add-ons -->
         <div class="space-y-2.5">
           <div class="text-xs font-extrabold text-navy" data-i18n="lblAddons">إضافات اختيارية لتجربتك</div>
@@ -807,7 +806,7 @@ html, body {
         <!-- Policy Acknowledgement -->
         <label class="flex items-start gap-2.5 text-xs text-slate-600 cursor-pointer">
           <input id="bk-policy" type="checkbox" required checked class="mt-0.5 w-4 h-4 accent-navy rounded shrink-0" />
-          <span data-i18n="bkPolicyText">أوافق على سياسات 2Rest Hotel (الوصول 2:00 ظهراً، المغادرة 1:00 ظهراً، عدم اصطحاب الحيوانات الأليفة، والالتزام باللوائح المصرية للمستندات المطلوبة عند الوصول).</span>
+          <span data-i18n="bkPolicyText">أوافق على سياسات 2Rest Hotel (الوصول 2:00 ظهراً، المغادرة 11:00 صباحاً، عدم اصطحاب الحيوانات الأليفة، والالتزام باللوائح المصرية للمستندات المطلوبة عند الوصول).</span>
         </label>
 
         <!-- Price Breakdown -->
@@ -887,7 +886,7 @@ html, body {
             <div id="v-checkin" class="font-bold text-navy num mt-0.5"></div>
           </div>
           <div>
-            <div class="text-slate-400 text-[11px] font-semibold" data-i18n="vLblOut">المغادرة (حتى 1:00 م)</div>
+            <div class="text-slate-400 text-[11px] font-semibold" data-i18n="vLblOut">المغادرة (حتى 11:00 ص)</div>
             <div id="v-checkout" class="font-bold text-navy num mt-0.5"></div>
           </div>
           <div class="col-span-2 grid grid-cols-2 gap-3">
@@ -925,7 +924,7 @@ html, body {
     <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-2.5">
       <div>
         <div class="text-[10px] font-bold tracking-wider uppercase text-amber-300">2Rest Hotel · Payment Gate</div>
-        <h4 class="text-sm font-extrabold text-white mt-0.5">بوابة تأكيد الحجز ودفع العربون (ليلتان)</h4>
+        <h4 class="text-sm font-extrabold text-white mt-0.5">بوابة تأكيد الحجز ودفع العربون (ليلة واحدة)</h4>
       </div>
       <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-[10px] font-bold text-amber-300">
         آمن ومباشر
@@ -941,7 +940,7 @@ html, body {
     <!-- وسائل الدفع -->
     <div class="space-y-2">
       <!-- InstaPay -->
-      <div class="flex items-center justify-between gap-2 bg-white/5 hover:bg-white/10 transition p-2.5 rounded-xl border border-white/10">
+      <div id="pay-row-instapay" class="flex items-center justify-between gap-2 bg-white/5 hover:bg-white/10 transition p-2.5 rounded-xl border border-white/10">
         <div class="min-w-0">
           <div class="text-xs font-extrabold text-white">إنستاباي · InstaPay</div>
           <div class="text-[11px] text-slate-300 truncate">باسم: <span class="text-white font-bold">د/ إكرامي سمير</span> · ekramysamir@instapay</div>
@@ -953,7 +952,7 @@ html, body {
       </div>
 
       <!-- Vodafone Cash -->
-      <div class="flex items-center justify-between gap-2 bg-white/5 hover:bg-white/10 transition p-2.5 rounded-xl border border-white/10">
+      <div id="pay-row-vodafone" class="flex items-center justify-between gap-2 bg-white/5 hover:bg-white/10 transition p-2.5 rounded-xl border border-white/10">
         <div class="min-w-0">
           <div class="text-xs font-extrabold text-white">فودافون كاش · Vodafone Cash</div>
           <div class="text-[11px] text-slate-300 truncate">الاسم الظاهر عند التحويل: <span class="text-white font-bold">حبيبة إكرامي</span></div>
@@ -965,7 +964,7 @@ html, body {
       </div>
 
       <!-- التحويل البنكي -->
-      <div class="flex items-center justify-between gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
+      <div style="display:none" class="flex items-center justify-between gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10">
         <div class="min-w-0">
           <div class="text-xs font-extrabold text-white">تحويل بنكي · Bank Transfer</div>
           <div class="text-[11px] text-slate-300">باسم: <span class="text-white font-bold">د/ إكرامي سمير</span></div>
@@ -1086,7 +1085,7 @@ html, body {
         category: 'single',
         area: 20,
         maxGuests: 1,
-        limit: 2,
+        limit: 5,
         rateEGP: 1100,
         image: SINGLE_DOUBLE_GALLERY[1],
         gallery: [SINGLE_DOUBLE_GALLERY[1], SINGLE_DOUBLE_GALLERY[3], SINGLE_DOUBLE_GALLERY[4], SINGLE_DOUBLE_GALLERY[2], SINGLE_DOUBLE_GALLERY[5], SINGLE_DOUBLE_GALLERY[0], ...BATH_GALLERY],
@@ -1103,7 +1102,7 @@ html, body {
         category: 'double',
         area: 26,
         maxGuests: 2,
-        limit: 3,
+        limit: 5,
         rateEGP: 1700,
         image: SINGLE_DOUBLE_GALLERY[0],
         gallery: [...SINGLE_DOUBLE_GALLERY, ...BATH_GALLERY],
@@ -1120,7 +1119,7 @@ html, body {
         category: 'triple',
         area: 30,
         maxGuests: 3,
-        limit: 2,
+        limit: 3,
         rateEGP: 2200,
         image: TRIPLE_GALLERY[0],
         gallery: [...TRIPLE_GALLERY, ...BATH_GALLERY],
@@ -1379,7 +1378,7 @@ html, body {
         polCheckInLabel: 'تسجيل الوصول (Check-in)',
         polCheckInVal: 'من الساعة 2:00 ظهراً (14:00)',
         polCheckOutLabel: 'تسجيل المغادرة (Check-out)',
-        polCheckOutVal: 'حتى الساعة 1:00 ظهراً (13:00)',
+        polCheckOutVal: 'حتى الساعة 11:00 صباحاً (11:00)',
         polGroupsLabel: 'حجوزات المجموعات',
         polGroupsVal: 'عند حجز أكثر من 4 غرف، تُطبق سياسات وتكاليف إضافية. لا يُسمح بالحفلات أو الفعاليات.',
         polLawLabel: 'اللوائح المحلية والحيوانات',
@@ -1433,14 +1432,15 @@ html, body {
         lblGuestEmail: 'البريد الإلكتروني',
         lblPayment: 'طريقة الدفع المفضلة',
         payCash: 'الدفع نقداً عند الوصول (الاستقبال)',
-        payInsta: 'تحويل بنكي / InstaPay',
+        payInsta: 'عربون ليلة InstaPay + الباقي عند الوصول',
+        payVoda: 'عربون ليلة فودافون كاش + الباقي عند الوصول',
         payPending: 'تأكيد مبدئي والتواصل عبر واتساب',
         lblAddons: 'إضافات اختيارية لتجربتك',
         addonBreakfastTitle: 'إفطار يومي (كونتيننتال / أمريكي / حلال)',
         addonShuttleTitle: 'خدمة نقل خاصة من مطار شرم الشيخ (92 كم)',
         addonShuttleDesc: 'سيارة خاصة مكيفة (ذهاب فقط — يُنسق الموعد عبر واتساب)',
         lblNotes: 'طلبات خاصة أو موعد الوصول المتوقع',
-        bkPolicyText: 'أوافق على سياسات 2Rest Hotel (الوصول 2:00 ظهراً، المغادرة 1:00 ظهراً، عدم اصطحاب الحيوانات الأليفة، والالتزام باللوائح المصرية للمستندات المطلوبة عند الوصول).',
+        bkPolicyText: 'أوافق على سياسات 2Rest Hotel (الوصول 2:00 ظهراً، المغادرة 11:00 صباحاً، عدم اصطحاب الحيوانات الأليفة، والالتزام باللوائح المصرية للمستندات المطلوبة عند الوصول).',
         sumAddons: 'الإضافات المختارة',
         sumDiscount: 'خصم الحجز المباشر',
         sumGrandTotal: 'الإجمالي النهائي',
@@ -1455,7 +1455,7 @@ html, body {
         vLblRoom: 'الوحدة المحجوزة',
         vLblGuests: 'عدد النزلاء',
         vLblIn: 'الوصول (من 2:00 م)',
-        vLblOut: 'المغادرة (حتى 1:00 م)',
+        vLblOut: 'المغادرة (حتى 11:00 ص)',
         vLblNights: 'عدد الليالي',
         vLblTotal: 'إجمالي الإقامة المستحق',
         btnPrint: 'طباعة / PDF',
@@ -1475,7 +1475,8 @@ html, body {
         },
         payLabels: {
           cash: 'نقداً عند الوصول',
-          instapay: 'تحويل / InstaPay',
+          instapay: 'InstaPay',
+          vodafone: 'فودافون كاش',
           pending: 'تأكيد مبدئي'
         }
       },
@@ -1561,7 +1562,7 @@ html, body {
         polCheckInLabel: 'Check-in',
         polCheckInVal: 'From 2:00 PM (14:00)',
         polCheckOutLabel: 'Check-out',
-        polCheckOutVal: 'Until 1:00 PM (13:00)',
+        polCheckOutVal: 'Until 11:00 AM (11:00)',
         polGroupsLabel: 'Group Bookings',
         polGroupsVal: 'Different policies and additional fees apply when booking more than 4 rooms. No parties or events.',
         polLawLabel: 'Local Rules & Pets',
@@ -1615,14 +1616,15 @@ html, body {
         lblGuestEmail: 'Email Address',
         lblPayment: 'Preferred Payment',
         payCash: 'Cash on arrival (Front desk)',
-        payInsta: 'Bank Transfer / InstaPay',
+        payInsta: '1-night InstaPay deposit + balance on arrival',
+        payVoda: '1-night Vodafone Cash deposit + balance on arrival',
         payPending: 'Provisional hold via WhatsApp',
         lblAddons: 'Optional Add-ons',
         addonBreakfastTitle: 'Daily Breakfast (Continental / American / Halal)',
         addonShuttleTitle: 'Private Sharm Airport Transfer (92 km)',
         addonShuttleDesc: 'Air-conditioned private car (one-way, coordinated via WhatsApp)',
         lblNotes: 'Special Requests / Arrival Time',
-        bkPolicyText: 'I agree to 2Rest Hotel policies (Check-in 2:00 PM, Check-out 1:00 PM, no pets, and local Egyptian check-in documentation rules).',
+        bkPolicyText: 'I agree to 2Rest Hotel policies (Check-in 2:00 PM, Check-out 11:00 AM, no pets, and local Egyptian check-in documentation rules).',
         sumAddons: 'Selected Add-ons',
         sumDiscount: 'Direct Booking Discount',
         sumGrandTotal: 'Grand Total',
@@ -1637,7 +1639,7 @@ html, body {
         vLblRoom: 'Room Type',
         vLblGuests: 'Guests',
         vLblIn: 'Check-in (from 2:00 PM)',
-        vLblOut: 'Check-out (until 1:00 PM)',
+        vLblOut: 'Check-out (until 11:00 AM)',
         vLblNights: 'Number of Nights',
         vLblTotal: 'Total Stay Amount',
         btnPrint: 'Print / PDF',
@@ -1657,7 +1659,8 @@ html, body {
         },
         payLabels: {
           cash: 'Cash on Arrival',
-          instapay: 'Transfer / InstaPay',
+          instapay: 'InstaPay',
+          vodafone: 'Vodafone Cash',
           pending: 'Provisional Hold'
         }
       }
@@ -1739,28 +1742,67 @@ html, body {
         return roomId ? (day[roomId] || 0) : Object.values(day).reduce((x, y) => x + y, 0);
       }));
     }
+    // دابل: 3،4،6،7،8 (والسنجل نفس الغرف) | تربل: 2،5،9 | كواد: 2،9 | سويت: 1 | روف: 11
+    function fitsDay(d) {
+      const n = id => Number(d[id]) || 0;
+      return n('single') + n('double') <= 5 && n('quad') <= 2 && n('triple') + n('quad') <= 3 &&
+        n('double-suite') <= 1 && n('double-roof-sea') <= 1;
+    }
+    function stayDays(a, b) {
+      const out = [], d = new Date(a + 'T12:00:00');
+      for (let i = 0; i < calcNights(a, b); i++) {
+        out.push((state.booked || {})[d.toISOString().slice(0, 10)] || {});
+        d.setDate(d.getDate() + 1);
+      }
+      return out;
+    }
+    // أقصى عدد غرف من هذا النوع متاح طوال الإقامة
+    function freeOf(roomId, a, b) {
+      return Math.min(...stayDays(a, b).map(day => {
+        let n = 0;
+        while (n < 10 && fitsDay({ ...day, [roomId]: (day[roomId] || 0) + n + 1 })) n++;
+        return n;
+      }));
+    }
     function getAvailabilityInfo(roomId, checkIn, checkOut) {
       const limit = Number(getRoomById(roomId).limit) || 1;
-      const catBooked = peakBooked(checkIn, checkOut, roomId), totalBooked = peakBooked(checkIn, checkOut);
-      const catRemaining = Math.max(0, limit - catBooked);
-      const hotelRemaining = Math.max(0, TOTAL_HOTEL_ROOMS - totalBooked);
-      return { limit, catBooked, catRemaining, totalBooked, hotelRemaining, available: Math.min(catRemaining, hotelRemaining) };
+      const available = Math.min(limit, freeOf(roomId, checkIn, checkOut));
+      const hotel = getHotelTotalAvailability(checkIn, checkOut);
+      return { limit, catBooked: limit - available, catRemaining: available, totalBooked: hotel.booked, hotelRemaining: hotel.remaining, available };
     }
     function getHotelTotalAvailability(checkIn, checkOut) {
-      const booked = peakBooked(checkIn, checkOut);
+      const booked = Math.max(0, ...stayDays(checkIn, checkOut).map(d => Object.values(d).reduce((x, y) => x + y, 0)));
       return { total: TOTAL_HOTEL_ROOMS, booked, remaining: Math.max(0, TOTAL_HOTEL_ROOMS - booked) };
     }
     function validateCartAvailability(cartObj, checkIn, checkOut) {
       const items = getCartItems(cartObj);
       const totalCartRooms = items.reduce((a, x) => a + x.qty, 0);
-      const totalBooked = peakBooked(checkIn, checkOut);
-      const hotelRemaining = Math.max(0, TOTAL_HOTEL_ROOMS - totalBooked);
-      for (const item of items) {
-        const limit = Number(item.room.limit) || 1;
-        const catBooked = peakBooked(checkIn, checkOut, item.room.id);
-        if (catBooked + item.qty > limit) return { ok: false, reason: 'category', roomName: item.room.name[state.lang], limit, catBooked, totalCartRooms, hotelRemaining };
-      }
-      return { ok: totalBooked + totalCartRooms <= TOTAL_HOTEL_ROOMS, reason: 'hotel', totalBooked, totalCartRooms, hotelRemaining };
+      const hotel = getHotelTotalAvailability(checkIn, checkOut);
+      const ok = stayDays(checkIn, checkOut).every(day => {
+        const d = { ...day };
+        items.forEach(x => d[x.room.id] = (d[x.room.id] || 0) + x.qty);
+        return fitsDay(d);
+      });
+      const bad = items[items.length - 1];
+      return ok ? { ok: true, totalCartRooms, hotelRemaining: hotel.remaining } : {
+        ok: false, reason: 'category', totalCartRooms, hotelRemaining: hotel.remaining,
+        roomName: items.map(x => x.room.name[state.lang]).join(' + '),
+        limit: bad ? freeOf(bad.room.id, checkIn, checkOut) : 0, catBooked: 0
+      };
+    }
+    // العربون = قيمة أول ليلة للغرف المختارة
+    function depositOf(r) {
+      if (r.deposit) return r.deposit;
+      const map = r.roomsMap || { [r.roomId]: 1 };
+      const night = Object.keys(map).reduce((s, id) => s + (map[id] || 0) * getNightRate(getRoomById(id), r.checkIn), 0);
+      return Math.min(r.totalEGP, Math.round(night * (1 - (state.config.directDiscountPct || 0) / 100)));
+    }
+    function paymentText(r) {
+      if (r.payment !== 'instapay' && r.payment !== 'vodafone') return t().payLabels[r.payment] || r.payment;
+      const d = depositOf(r), rest = Math.max(0, r.totalEGP - d), via = t().payLabels[r.payment];
+      return state.lang === 'ar'
+        ? `عربون ${formatMoney(d)} عبر ${via} — الباقي ${formatMoney(rest)} عند الوصول`
+        : `${formatMoney(d)} deposit via ${via} — ${formatMoney(rest)} on arrival`;
     }
     function calcNights(inStr, outStr) {
       if (!inStr || !outStr) return 1;
@@ -2484,6 +2526,8 @@ const bkCheckIn = (document.getElementById('bk-checkin') && document.getElementB
       const open = !!document.querySelector('#booking-modal:not(.hidden), #voucher-modal:not(.hidden)');
       document.documentElement.style.overflow = open ? 'hidden' : '';
       document.body.style.overflow = open ? 'hidden' : '';
+      const nav = document.getElementById('mobile-bottom-nav');
+      if (nav) nav.style.display = open ? 'none' : 'flex';
     }
 
     function openBookingModal(roomId) {
@@ -2712,23 +2756,22 @@ const totalEGP = Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + sh
             `• تفاصيل الغرف: ${b.roomsSummary}`,
             `• عدد النزلاء: ${r.guests}`,
             `• تسجيل الوصول: ${r.checkIn} (من 2:00 ظهراً)`,
-            `• تسجيل المغادرة: ${r.checkOut} (حتى 1:00 ظهراً)`,
+            `• تسجيل المغادرة: ${r.checkOut} (حتى 11:00 صباحاً)`,
             `• عدد الليالي: ${nightsText}`,
             addonsLines.length ? `• الإضافات:\n  - ${addonsLines.join('\n  - ')}` : null,
             `• قيمة الغرف قبل الخصم: ${formatMoney(b.roomSubtotalEGP)}`,
             b.discountEGP > 0 ? `• خصم الحجز المباشر (${b.discountPct}%): -${formatMoney(b.discountEGP)}` : null,
             `• الإجمالي النهائي: ${formatMoney(b.totalEGP)}`,
-            `• طريقة الدفع: ${t().payLabels[r.payment] || r.payment}`,
+            `• طريقة الدفع: ${paymentText(r)}`,
             r.notes ? `• ملاحظات/طلبات خاصة: ${r.notes}` : null,
             ``,
 `يرجى تأكيد توافر التواريخ أولاً.`,
 ``,
 `⚠️ *تنبيه هام:* يُرجى عدم تحويل أي أموال قبل تأكيد التواريخ مع الريسيبشن.`,
 ``,
-`💳 *بعد التأكيد — روابط دفع العربون (ليلتان):*`,
-`• إنستاباي (باسم د/ إكرامي سمير): https://ipn.eg/S/ekramysamir/instapay/5EYLCW`,
-`• فودافون كاش (باسم حبيبة إكرامي): https://vf.eg/vfcash?id=mt&qrId=Eg0rX1`,
-`• تحويل بنكي: باسم د/ إكرامي سمير`,
+`💳 *بعد التأكيد — رابط دفع العربون (ليلة واحدة):*`,
+r.payment === 'instapay' ? `• إنستاباي (باسم د/ إكرامي سمير): https://ipn.eg/S/ekramysamir/instapay/5EYLCW` : null,
+r.payment === 'vodafone' ? `• فودافون كاش (باسم حبيبة إكرامي): https://vf.eg/vfcash?id=mt&qrId=Eg0rX1` : null,
 ``,
 `(تأكد من تطابق الاسم الموضَّح أعلاه عند التحويل)`
           ].filter(line => line !== null).join('\n')
@@ -2743,23 +2786,22 @@ const totalEGP = Math.max(0, (roomSubtotalEGP - discountEGP) + breakfastEGP + sh
             `• Rooms Breakdown: ${b.roomsSummary}`,
             `• Guests: ${r.guests}`,
             `• Check-in: ${r.checkIn} (from 2:00 PM)`,
-            `• Check-out: ${r.checkOut} (until 1:00 PM)`,
+            `• Check-out: ${r.checkOut} (until 11:00 AM)`,
             `• Nights: ${nightsText}`,
             addonsLines.length ? `• Add-ons:\n  - ${addonsLines.join('\n  - ')}` : null,
             `• Room Subtotal: ${formatMoney(b.roomSubtotalEGP)}`,
             b.discountEGP > 0 ? `• Direct Discount (${b.discountPct}%): -${formatMoney(b.discountEGP)}` : null,
             `• Final Total: ${formatMoney(b.totalEGP)}`,
-            `• Payment Method: ${t().payLabels[r.payment] || r.payment}`,
+            `• Payment Method: ${paymentText(r)}`,
             r.notes ? `• Special Requests: ${r.notes}` : null,
             ``,
 `Please confirm date availability first.`,
 ``,
 `⚠️ *Important Notice:* Please do NOT transfer any money before confirming the dates with reception.`,
 ``,
-`💳 *After confirmation — Deposit payment links (2 nights):*`,
-`• InstaPay (Name: Dr. Ekramy Samir): https://ipn.eg/S/ekramysamir/instapay/5EYLCW`,
-`• Vodafone Cash (Name: Habiba Ekramy): https://vf.eg/vfcash?id=mt&qrId=Eg0rX1`,
-`• Bank Transfer: Name: Dr. Ekramy Samir`,
+`💳 *After confirmation — Deposit payment link (1 night):*`,
+r.payment === 'instapay' ? `• InstaPay (Name: Dr. Ekramy Samir): https://ipn.eg/S/ekramysamir/instapay/5EYLCW` : null,
+r.payment === 'vodafone' ? `• Vodafone Cash (Name: Habiba Ekramy): https://vf.eg/vfcash?id=mt&qrId=Eg0rX1` : null,
 ``,
 `(Please ensure the recipient name matches the one shown above when transferring)`
           ].filter(line => line !== null).join('\n');
@@ -2778,8 +2820,9 @@ a.remove();
       const r = state.reservations.find(x => x.id === voucherId);
       if (!r) return;
       const mobNav = document.getElementById('mobile-bottom-nav');
-if (mobNav) mobNav.style.display = 'none';
+
       state.activeVoucherId = voucherId;
+      try { localStorage.setItem('2rest_open_voucher', JSON.stringify({ id: voucherId, at: Date.now() })); } catch (e) {}
       const room = getRoomById(r.roomId);
 //updatePaymentGate_(r);
       document.getElementById('v-code').textContent = r.id;
@@ -2806,7 +2849,9 @@ if (mobNav) mobNav.style.display = 'none';
       document.getElementById('v-nights').textContent = state.lang === 'ar'
         ? `${vNights} ${vNights === 1 ? 'ليلة' : (vNights === 2 ? 'ليلتان' : (vNights <= 10 ? 'ليالٍ' : 'ليلة'))}`
         : `${vNights} ${vNights === 1 ? 'night' : 'nights'}`;
-      document.getElementById('v-payment').textContent = t().payLabels[r.payment] || r.payment;
+      document.getElementById('v-payment').textContent = paymentText(r);
+      document.getElementById('pay-row-instapay').style.display = r.payment === 'vodafone' ? 'none' : '';
+      document.getElementById('pay-row-vodafone').style.display = r.payment === 'instapay' ? 'none' : '';
       document.getElementById('v-total').textContent = formatMoney(r.totalEGP);
 
       const addons = [];
@@ -3020,7 +3065,6 @@ if (mobNav) mobNav.style.display = 'none';
         window.__sending = true;
         if (submitBtn) submitBtn.disabled = true;
         // افتح واتساب فوراً داخل نفس الضغطة قبل أي طلب شبكة (علشان المتصفح ما يمنعش الفتح ولا يتأخر)
-        if (state.activeView !== 'reception') openHotelWhatsAppForBooking(newBooking);
         let reply = null;
         try {
           const res = await fetch(state.config.bookingWebhookUrl, {
@@ -3041,8 +3085,8 @@ if (mobNav) mobNav.style.display = 'none';
           return;
         }
         newBooking.totalEGP = reply.totalEGP || newBooking.totalEGP;
+        newBooking.deposit = depositOf(newBooking);
         state.reservations.unshift(newBooking);
-        loadLivePricesFromSheet();
         saveState();
 
         document.getElementById('booking-modal').classList.add('hidden');
@@ -3058,16 +3102,18 @@ if (mobNav) mobNav.style.display = 'none';
         renderReceptionKPIs();
         renderReceptionTable();
         openVoucherModal(voucherId);
+        loadLivePricesFromSheet();
         showToast(state.lang === 'ar' ? `تم إصدار الفاوتشر ${voucherId} — اضغط إرسال إلى واتساب الفندق للتأكيد` : `Voucher ${voucherId} ready — tap Send to Hotel WhatsApp to confirm`);
       });
 
       // Voucher Modal Events
       document.getElementById('close-voucher-modal').addEventListener('click', () => {
+        try { localStorage.removeItem('2rest_open_voucher'); } catch (e) {}
         document.getElementById('voucher-modal').classList.add('hidden');
         document.getElementById('voucher-modal').classList.remove('flex');
         syncScrollLock_();
         const mobNav = document.getElementById('mobile-bottom-nav');
-    if (mobNav) mobNav.style.display = '';
+    
       });
 
       document.getElementById('btn-print-voucher').addEventListener('click', () => window.print());
@@ -3084,7 +3130,7 @@ if (mobNav) mobNav.style.display = 'none';
         if (!r) return;
         const room = getRoomById(r.roomId);
         const b = getAccurateBookingBreakdown(r, state.lang);
-        const text = `2Rest Hotel Dahab - Voucher ${r.id}\nGuest: ${r.guestName}\nPhone: ${r.phone}${r.email ? '\nEmail: ' + r.email : ''}\nRooms (${b.totalRoomsCount}): ${b.roomsSummary}\nGuests: ${r.guests}\nCheck-in: ${r.checkIn} (2:00 PM)\nCheck-out: ${r.checkOut} (1:00 PM)\nNights: ${b.nights}\nPayment: ${t().payLabels[r.payment] || r.payment}\nTotal: ${formatMoney(b.totalEGP)}${r.notes ? '\nNotes: ' + r.notes : ''}`;
+        const text = `2Rest Hotel Dahab - Voucher ${r.id}\nGuest: ${r.guestName}\nPhone: ${r.phone}${r.email ? '\nEmail: ' + r.email : ''}\nRooms (${b.totalRoomsCount}): ${b.roomsSummary}\nGuests: ${r.guests}\nCheck-in: ${r.checkIn} (2:00 PM)\nCheck-out: ${r.checkOut} (11:00 AM)\nNights: ${b.nights}\nPayment: ${t().payLabels[r.payment] || r.payment}\nTotal: ${formatMoney(b.totalEGP)}${r.notes ? '\nNotes: ' + r.notes : ''}`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
         } else {
@@ -3111,13 +3157,18 @@ if (mobNav) mobNav.style.display = 'none';
       if (privModal) privModal.addEventListener('click', (e) => { if (e.target === privModal) closePriv(); });
 
       initLightboxControls();
+      // إعادة فتح الفاوتشر لو المتصفح حمّل الصفحة من جديد بعد الرجوع من واتساب
+      try {
+        const v = JSON.parse(localStorage.getItem('2rest_open_voucher'));
+        if (v && Date.now() - v.at < 24 * 3600000) openVoucherModal(v.id);
+      } catch (e) {}
       applyLanguage();
       loadLivePricesFromSheet();
       document.addEventListener('visibilitychange', () => { if (!document.hidden) loadLivePricesFromSheet(); });
     });
   </script>
         <!-- Mobile Bottom Navigation Bar (Phone App UX) -->
-<nav id="mobile-bottom-nav" style="position:fixed !important; bottom:0 !important; left:0 !important; right:0 !important; z-index:9990 !important; display:flex;" class="bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 items-center justify-around shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
+<nav id="mobile-bottom-nav" style="display:flex;flex-direction:row;align-items:center;justify-content:space-around;" class="fixed bottom-0 inset-x-0 z-[9990] flex items-center justify-around bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
     <button data-mob="home" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-navy font-bold">
       <i data-lucide="home" class="w-5 h-5"></i>
       <span class="text-[10px]" data-i18n="mobHome">الرئيسية</span>
