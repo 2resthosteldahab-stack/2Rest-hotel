@@ -3171,8 +3171,8 @@ a.remove();
           syncScrollLock_();
           if (full) loadLivePricesFromSheet();
           showToast(state.lang === 'ar'
-            ? (full ? 'عذراً، الغرف اكتملت في هذه التواريخ' : 'تعذر تسجيل الطلب، حاول مرة أخرى أو تواصل معنا على واتساب')
-            : (full ? 'Sorry, fully booked for these dates' : 'Could not register your request, please try again or contact us on WhatsApp'));
+            ? (full ? 'عذراً، الغرف اكتملت في هذه التواريخ' : reply && reply.error === 'busy' ? 'عندك طلبات معلقة كتير، تواصل معنا على واتساب' : `تعذر تسجيل الطلب، حاول مرة أخرى أو تواصل معنا على واتساب (${(reply && reply.error) || 'network'})`)
+            : (full ? 'Sorry, fully booked for these dates' : reply && reply.error === 'busy' ? 'Too many pending requests, please contact us on WhatsApp' : `Could not register your request, please try again or contact us on WhatsApp (${(reply && reply.error) || 'network'})`));
           return;
         }
         lastBookingAt = Date.now();
