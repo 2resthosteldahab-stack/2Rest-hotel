@@ -19,7 +19,7 @@
   <meta name="twitter:title" content="2Rest Hotel — دهب | الحجز المباشر" />
   <meta name="twitter:description" content="احجز إقامتك مباشرة في فندق 2Rest Hotel بدهب — شارع المشربة، أمام كافيه المماليك. 6 أنواع غرف وإطلالة بحر من الروف مع تأكيد فوري عبر واتساب بدون عمولة." />
   <meta name="twitter:image" content="https://q-xx.bstatic.com/xdata/images/hotel/1200x630/541498160.jpg?k=3ee6ecdcd8990e00a3853575b5c371222768cf9fc6ff2aa5b73664d96e3dfbd0&o=" />
-  <meta name="theme-color" content="#0B253A" />
+  <meta name="theme-color" content="#0C2430" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Crect width='96' height='96' rx='22' fill='%23F8F6F2'/%3E%3Cpath d='M20 82V44a28 28 0 0 1 56 0v38z' fill='%230B253A'/%3E%3Cpath d='M31 82V46a17 17 0 0 1 34 0v36z' fill='%23F8F6F2'/%3E%3Ccircle cx='48' cy='46' r='8' fill='%23D99B52'/%3E%3Cpath d='M31 64c6-4 11-4 17 0s11 4 17 0v18H31z' fill='%230E9AA7'/%3E%3Cline x1='14' y1='82' x2='82' y2='82' stroke='%230B253A' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
   <link rel="icon" type="image/png" sizes="32x32" href="images/7a59a6e88e.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/19d81b3231.png" />
@@ -36,19 +36,19 @@
         extend: {
           colors: {
             navy: {
-              DEFAULT: '#0B253A',
-              light: '#133754',
-              dark: '#071928',
+              DEFAULT: '#0C2430',
+              light: '#173A48',
+              dark: '#071820',
             },
             tealbrand: {
-              DEFAULT: '#0E9AA7',
-              light: '#16B8C7',
-              soft: '#E6F6F7',
+              DEFAULT: '#146B6E',
+              light: '#2A9A94',
+              soft: '#E8F1EF',
             },
             sand: {
-              DEFAULT: '#D99B52',
-              light: '#F4EAE0',
-              bg: '#F8F6F2',
+              DEFAULT: '#B8924E',
+              light: '#F1E9DA',
+              bg: '#FAF7F1',
             }
           },
           fontFamily: {
@@ -73,7 +73,7 @@ html, body {
 
     body {
       font-family: 'IBM Plex Sans Arabic', 'Inter', system-ui, sans-serif;
-      background-color: #F8F6F2;
+      background-color: #FAF7F1;
       color: #1E293B;
     }
     html[dir="ltr"] body {
@@ -151,12 +151,12 @@ html, body {
 
     /* ==================== 2REST DESIGN SYSTEM TOKENS ==================== */
     :root {
-      --brand-navy: #0B253A;
-      --brand-navy-dark: #071928;
-      --brand-teal: #0E9AA7;
-      --brand-sand: #D99B52;
-      --brand-sand-soft: #F4EAE0;
-      --surface-bg: #F8F6F2;
+      --brand-navy: #0C2430;
+      --brand-navy-dark: #071820;
+      --brand-teal: #146B6E;
+      --brand-sand: #B8924E;
+      --brand-sand-soft: #F1E9DA;
+      --surface-bg: #FAF7F1;
       --surface-card: #FFFFFF;
       --border-subtle: rgba(11, 37, 58, 0.08);
       --border-hover: rgba(14, 154, 167, 0.35);
@@ -248,21 +248,21 @@ html, body {
 <style>
   /* تمييز خانة وسيلة الدفع: برتقالي قبل الاختيار، وأخضر مزرق بعده */
   #bk-payment { border: 2px solid #f59e0b; background-color: #fffbeb; }
-  #bk-payment:valid { border-color: #0E9AA7; background-color: #f0fdfa; }
+  #bk-payment:valid { border-color: #146B6E; background-color: #f0fdfa; }
   label[data-i18n="lblPayment"]::after { content: " *"; color: #dc2626; }
 </style>
 <style>
-  #mobile-bottom-nav{--fab:#10B981;position:fixed;z-index:9990;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:460px;height:64px;margin:0 auto;align-items:stretch}
+  #mobile-bottom-nav{--fab:#B8924E;position:fixed;z-index:9990;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:460px;height:64px;margin:0 auto;align-items:stretch}
   #tab-glass,#tab-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   #tab-glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
   #tab-line{overflow:visible;filter:drop-shadow(0 6px 14px rgba(11,37,58,.16))}
   #tab-line path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.5}
-  #tab-fab{position:absolute;top:-24px;left:0;width:52px;height:52px;border-radius:50%;background:var(--fab);color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 8px 18px rgba(16,185,129,.4)}
+  #tab-fab{position:absolute;top:-24px;left:0;width:52px;height:52px;border-radius:50%;background:var(--fab);color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 8px 18px rgba(184,146,78,.45)}
   #tab-fab svg{width:23px;height:23px;animation:tabUp .3s ease-out}
   @keyframes tabUp{from{transform:translateY(14px);opacity:0}}
   .mob-nav-btn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;color:#94a3b8}
   .mob-nav-btn svg{width:22px;height:22px;transition:.25s}
-  .mob-nav-btn span{position:absolute;bottom:7px;font-size:10px;font-weight:700;color:#0B253A;opacity:0;transition:.25s}
+  .mob-nav-btn span{position:absolute;bottom:7px;font-size:10px;font-weight:700;color:#0C2430;opacity:0;transition:.25s}
   .mob-nav-btn.is-active svg{opacity:0;transform:translateY(-22px)}
   .mob-nav-btn.is-active span{opacity:1}
   body{padding-bottom:92px}
@@ -282,7 +282,7 @@ html, body {
   html.night .text-navy, html.night .text-slate-700, html.night .text-slate-800, html.night .text-slate-900 { color:#E6EDF7 !important; }
   html.night .text-slate-500, html.night .text-slate-600 { color:#A9B8CC !important; }
   html.night .text-amber-900, html.night .text-amber-800 { color:#FFD98A !important; }
-  html.night [class*="bg-amber-400"].text-navy, html.night [class*="bg-amber-300"].text-navy { color:#0B253A !important; }
+  html.night [class*="bg-amber-400"].text-navy, html.night [class*="bg-amber-300"].text-navy { color:#0C2430 !important; }
   html.night [class*="border-slate"], html.night [class*="border-stone"] { border-color:#2A3F5C !important; }
   html.night input, html.night select, html.night textarea { background-color:#0F1D30; color:#E6EDF7; }
   html.night #bk-payment { background-color:#33280F; }
@@ -330,7 +330,7 @@ html, body {
   html.night .text-tealbrand { color:#3DD6E3 !important; }
   html.night .text-sand { color:#F2B96B !important; }
   html.night .text-navy svg.lucide, html.night .text-slate-500 svg.lucide, html.night .text-slate-600 svg.lucide { color:#3DD6E3; }
-  html.night [class*="bg-amber-400"].text-navy, html.night [class*="bg-amber-300"].text-navy { color:#0B253A !important; }
+  html.night [class*="bg-amber-400"].text-navy, html.night [class*="bg-amber-300"].text-navy { color:#0C2430 !important; }
   html.night [class*="border-slate"], html.night [class*="border-stone"] { border-color:#35507A !important; }
   html.night input, html.night select, html.night textarea { background-color:#0D192B; color:#FFFFFF; border-color:#4A6894 !important; }
   html.night ::placeholder { color:#7F96B5; }
@@ -340,13 +340,59 @@ html, body {
 ::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
 html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .5s, color .5s, border-color .5s !important; }
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=El+Messiri:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+/* ===== هوية بريميوم: خطوط ===== */
+h1,h2,h3,h4,#splash-logo { font-family:'Cormorant Garamond','El Messiri','IBM Plex Sans Arabic',serif !important; letter-spacing:0 !important; }
+h1 { line-height:1.3 !important; }
+/* خط دهبي رفيع تحت رأس الصفحة */
+header.glass-nav { border-bottom:1px solid rgba(184,146,78,.45) !important; }
+/* الزراير الأساسية */
+#btn-confirm-booking:not(.cb-ok) { background:linear-gradient(135deg,#0C2430,#17485A); color:#F3DFB4; border:1px solid #B8924E; }
+.btn-zoom-room, button.rounded-xl, a.rounded-xl { letter-spacing:.1px; }
+/* ===== بوابة الدفع ===== */
+#pay-gate { background:linear-gradient(160deg,#0C2430 0%,#071820 100%) !important; border:1px solid #B8924E !important; box-shadow:0 0 0 4px rgba(184,146,78,.14), 0 18px 40px rgba(7,24,32,.35) !important; }
+#pay-gate h4 { color:#FFFFFF !important; font-size:1.1rem; }
+#pay-gate .text-amber-300 { color:#D9B877 !important; }
+#pay-row-instapay, #pay-row-vodafone { border-color:rgba(184,146,78,.4) !important; }
+#pay-gate a[target="_blank"] { background:linear-gradient(135deg,#E3C890,#B8924E) !important; color:#071820 !important; font-weight:700; }
+/* ===== الفاوتشر ===== */
+#voucher-modal > div { border-top:5px solid #B8924E; }
+#voucher-print-area .border-dashed { border-color:#B8924E !important; }
+#voucher-print-area h2, #voucher-print-area h3 { font-size:1.4rem; }
+/* ===== الليل بنفس الهوية ===== */
+@media screen {
+  html.night body, html.night .bg-sand-bg, html.night .bg-slate-50, html.night .bg-sand-light { background-color:#081820 !important; }
+  html.night .bg-white, html.night .bg-white\/95 { background-color:#102A36 !important; }
+  html.night .glass-nav { background:rgba(8,24,32,.93); }
+  html.night h1, html.night h2, html.night h3 { color:#F6E8C8 !important; }
+  html.night .text-tealbrand { color:#5FD0C5 !important; }
+}
+</style>
+<style>
+/* ===== وضوح الأخضر والتنبيهات في الليل ===== */
+@media screen {
+  html.night .text-emerald-600, html.night .text-emerald-700, html.night .text-emerald-800, html.night .text-emerald-900, html.night #cb-msg { color:#6EE7B7 !important; }
+  html.night .text-amber-600, html.night .text-amber-700, html.night .text-amber-800, html.night .text-amber-900 { color:#FFE08A !important; }
+  html.night .text-rose-600, html.night .text-rose-700 { color:#FDA4AF !important; }
+  html.night .bg-emerald-50 { background-color:#0D3B2E !important; }
+  html.night .bg-amber-50, html.night .bg-amber-50\/80 { background-color:#3A2D0C !important; }
+  html.night .bg-rose-50 { background-color:#43161F !important; }
+  html.night .bg-tealbrand-soft, html.night .bg-tealbrand-soft\/60, html.night .bg-tealbrand-soft\/40 { background-color:#0F3D42 !important; }
+  html.night .border-emerald-200 { border-color:#2F9E78 !important; }
+  html.night .border-amber-200 { border-color:#B98B2E !important; }
+  html.night .border-rose-200 { border-color:#BE5568 !important; }
+  /* الأيقونات تاخد نفس لون النص اللي جنبها */
+  html.night [class*="text-emerald-"] svg, html.night [class*="text-amber-"] svg, html.night [class*="text-rose-"] svg { color:inherit !important; }
+}
+</style>
 </head>
 <body class="antialiased selection:bg-tealbrand selection:text-white">
 <!-- أنيميشن اللوجو عند فتح الموقع -->
 <style>
 #splash{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center}
-#splash-bg{position:absolute;inset:0;background:#F8F6F2}
-#splash-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;color:#0B253A;font-weight:800;font-size:28px;animation:splashIn .7s cubic-bezier(.2,.7,.2,1) both}
+#splash-bg{position:absolute;inset:0;background:#FAF7F1}
+#splash-logo{position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;color:#0C2430;font-weight:800;font-size:28px;animation:splashIn .7s cubic-bezier(.2,.7,.2,1) both}
 #splash-logo svg{width:144px;height:144px}
 @keyframes splashIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 </style>
@@ -391,7 +437,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
       <div class="flex items-center justify-between h-16 gap-3">
         <!-- Brand Logo -->
         <button id="brand-btn" class="flex items-center gap-2.5 text-start group focus:outline-none shrink-0">
-          <svg class="w-10 h-10 shrink-0" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 82V44a28 28 0 0 1 56 0v38z" fill="#0B253A"/><path d="M31 82V46a17 17 0 0 1 34 0v36z" fill="#F8F6F2"/><circle cx="48" cy="46" r="8" fill="#D99B52"/><path d="M31 64c6-4 11-4 17 0s11 4 17 0v18H31z" fill="#0E9AA7"/><line x1="14" y1="82" x2="82" y2="82" stroke="#0B253A" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 82V44a28 28 0 0 1 56 0v38z" fill="#0C2430"/><path d="M31 82V46a17 17 0 0 1 34 0v36z" fill="#FAF7F1"/><circle cx="48" cy="46" r="8" fill="#B8924E"/><path d="M31 64c6-4 11-4 17 0s11 4 17 0v18H31z" fill="#146B6E"/><line x1="14" y1="82" x2="82" y2="82" stroke="#0C2430" stroke-width="3.5" stroke-linecap="round"/></svg>
           <div class="leading-tight">
             <div class="font-extrabold text-navy text-base tracking-tight flex items-center gap-1.5">
               <span>2Rest Hotel</span>
@@ -607,8 +653,8 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="p-4 rounded-2xl bg-sand-bg border border-slate-200/70">
                 <i data-lucide="coffee" class="w-5 h-5 text-sand mb-2"></i>
-                <h3 class="font-bold text-navy text-sm" data-i18n="srvBreakfastTitle">إفطار كونتيننتال / حلال</h3>
-                <p class="text-xs text-slate-600 mt-1" data-i18n="srvBreakfastDesc">إفطار أمريكي أو كونتيننتال أو حلال يُقدّم على التراس المشمس.</p>
+                <h3 class="font-bold text-navy text-sm" data-i18n="srvBreakfastTitle">إفطار أوبن بوفيه (Open Buffet)</h3>
+                <p class="text-xs text-slate-600 mt-1" data-i18n="srvBreakfastDesc">إفطار أوبن بوفيه يُقدّم على التراس المشمس.</p>
               </div>
               <div class="p-4 rounded-2xl bg-sand-bg border border-slate-200/70">
                 <i data-lucide="car-front" class="w-5 h-5 text-tealbrand mb-2"></i>
@@ -807,7 +853,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
     <footer class="bg-navy-dark text-slate-400 py-8 border-t border-white/10">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <div class="flex items-center gap-2.5">
-          <svg class="w-7 h-7 shrink-0" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 82V44a28 28 0 0 1 56 0v38z" fill="#FFFFFF"/><path d="M31 82V46a17 17 0 0 1 34 0v36z" fill="#0B253A"/><circle cx="48" cy="46" r="8" fill="#D99B52"/><path d="M31 64c6-4 11-4 17 0s11 4 17 0v18H31z" fill="#16B8C7"/><line x1="14" y1="82" x2="82" y2="82" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <svg class="w-7 h-7 shrink-0" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 82V44a28 28 0 0 1 56 0v38z" fill="#FFFFFF"/><path d="M31 82V46a17 17 0 0 1 34 0v36z" fill="#0C2430"/><circle cx="48" cy="46" r="8" fill="#B8924E"/><path d="M31 64c6-4 11-4 17 0s11 4 17 0v18H31z" fill="#2A9A94"/><line x1="14" y1="82" x2="82" y2="82" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></svg>
           <span>© <span id="copyright-year">2026</span> 2Rest Hotel · Dahab, Egypt. <span data-i18n="footerNote">الموقع الرسمي للحجز المباشر · واتساب: ⁦+201070654473⁩</span> · <button type="button" id="btn-open-privacy" class="underline hover:text-navy font-semibold transition-colors" data-i18n="privacyLink">سياسة الخصوصية</button></span>
         </div>
       </div>
@@ -913,7 +959,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
             <div class="flex items-center gap-2.5">
               <input id="addon-breakfast" type="checkbox" class="w-4 h-4 accent-tealbrand rounded" />
               <div>
-                <div class="text-xs font-bold text-navy" data-i18n="addonBreakfastTitle">إفطار يومي (كونتيننتال / أمريكي / حلال)</div>
+                <div class="text-xs font-bold text-navy" data-i18n="addonBreakfastTitle">إفطار يومي أوبن بوفيه (Open Buffet)</div>
                 <div id="addon-breakfast-desc" class="text-[11px] text-slate-500"></div>
               </div>
             </div>
@@ -978,10 +1024,10 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
           <span class="cb-done">✓ <span data-i18n="cbDone">تم استلام حجزك</span></span>
         </button>
         <svg id="cb-stage" viewBox="0 0 220 110" aria-hidden="true">
-          <path id="cb-trail" fill="none" stroke="#0E9AA7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+          <path id="cb-trail" fill="none" stroke="#146B6E" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
           <g id="cb-mail">
             <rect x="165" y="68" width="42" height="30" rx="3" fill="#fff" stroke="#cbd5e1"/>
-            <g id="cb-plane"><g transform="translate(-12 -12)" fill="#fff" stroke="#0E9AA7" stroke-width="1"><path d="M2 11 22 2 15 22 11 13Z"/></g></g>
+            <g id="cb-plane"><g transform="translate(-12 -12)" fill="#fff" stroke="#146B6E" stroke-width="1"><path d="M2 11 22 2 15 22 11 13Z"/></g></g>
             <path d="M165 72v23a3 3 0 0 0 3 3h5V76Z" fill="#4285F4"/>
             <path d="M207 72v23a3 3 0 0 1-3 3h-5V76Z" fill="#34A853"/>
             <path d="M165 71q0-5 6-3l2 2v8l-8-6Z" fill="#C5221F"/>
@@ -1001,7 +1047,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
       <div id="voucher-print-area" class="p-6 sm:p-8">
         <div class="flex items-start justify-between border-b-2 border-dashed border-slate-200 pb-5 mb-5">
           <div class="flex items-center gap-3">
-            <svg class="w-12 h-12 shrink-0" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 82V44a28 28 0 0 1 56 0v38z" fill="#0B253A"/><path d="M31 82V46a17 17 0 0 1 34 0v36z" fill="#FFFFFF"/><circle cx="48" cy="46" r="8" fill="#D99B52"/><path d="M31 64c6-4 11-4 17 0s11 4 17 0v18H31z" fill="#0E9AA7"/><line x1="14" y1="82" x2="82" y2="82" stroke="#0B253A" stroke-width="3.5" stroke-linecap="round"/></svg>
+            <svg class="w-12 h-12 shrink-0" viewBox="0 0 96 96" aria-hidden="true"><path d="M20 82V44a28 28 0 0 1 56 0v38z" fill="#0C2430"/><path d="M31 82V46a17 17 0 0 1 34 0v36z" fill="#FFFFFF"/><circle cx="48" cy="46" r="8" fill="#B8924E"/><path d="M31 64c6-4 11-4 17 0s11 4 17 0v18H31z" fill="#146B6E"/><line x1="14" y1="82" x2="82" y2="82" stroke="#0C2430" stroke-width="3.5" stroke-linecap="round"/></svg>
             <div>
               <h3 class="text-xl font-extrabold text-navy">2Rest Hotel</h3>
               <p class="text-xs text-slate-500" data-i18n="voucherAddress">شارع المشربة، أمام كافيه المماليك، مدينة دهب، محافظة جنوب سيناء</p>
@@ -1068,7 +1114,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
       </div>
 <!-- بوابة الدفع البريميوم وتعليمات الديبوزت -->
 <div class="px-6 pb-5">
-  <div class="rounded-2xl border border-amber-300/60 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 text-white shadow-lg space-y-3">
+  <div id="pay-gate" class="rounded-2xl border border-amber-300/60 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4 text-white shadow-lg space-y-3">
 
     <!-- الهيدر -->
     <div class="flex items-start justify-between gap-2 border-b border-white/10 pb-2.5">
@@ -1079,12 +1125,6 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
       <span class="shrink-0 px-2.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-[10px] font-bold text-amber-300">
         آمن ومباشر
       </span>
-    </div>
-
-    <!-- تنبيه انتظار تأكيد الريسيبشن -->
-    <div class="flex items-start gap-2.5 p-2.5 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-100 text-[11px] font-bold leading-relaxed">
-      <span class="text-base leading-none">⏳</span>
-      <span>تنبيه مهم جداً: يُرجى <span class="text-amber-300 underline">عدم تحويل أي أموال</span> إلا بعد تأكيد التواريخ وتوافر الغرف مع الريسيبشن عبر الواتساب أولاً.</span>
     </div>
 
     <!-- وسائل الدفع -->
@@ -1505,8 +1545,8 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
         srvEyebrow: 'تجربة متكاملة في دهب',
         srvTitle: 'كل ما تحتاجه من المطار حتى الشاطئ',
         srvDesc: 'صُممت خدمات 2Rest Hotel لتمنحك إقامة مريحة وسلسة في دهب سواء كنت في رحلة غطس، عمل عن بُعد، أو عطلة عائلية. فريقنا موجود على مدار الساعة لخدمتك بالعربية والإنجليزية والفرنسية والعبرية.',
-        srvBreakfastTitle: 'إفطار كونتيننتال / حلال',
-        srvBreakfastDesc: 'إفطار أمريكي أو كونتيننتال أو حلال يُقدّم على التراس المشمس.',
+        srvBreakfastTitle: 'إفطار أوبن بوفيه (Open Buffet)',
+        srvBreakfastDesc: 'إفطار أوبن بوفيه يُقدّم على التراس المشمس.',
         srvShuttleTitle: 'نقل مطار شرم الشيخ',
         srvShuttleDesc: 'خدمة توصيل خاصة ومكيفة (92 كم) ذهاباً وإياباً مقابل رسوم إضافية.',
         srvToursTitle: 'مكتب جولات وأنشطة',
@@ -1587,7 +1627,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
         payVoda: 'عربون ليلة فودافون كاش + الباقي عند الوصول',
         payPending: 'تأكيد مبدئي والتواصل عبر واتساب',
         lblAddons: 'إضافات اختيارية لتجربتك',
-        addonBreakfastTitle: 'إفطار يومي (كونتيننتال / أمريكي / حلال)',
+        addonBreakfastTitle: 'إفطار يومي أوبن بوفيه (Open Buffet)',
         addonShuttleTitle: 'خدمة نقل خاصة من مطار شرم الشيخ (92 كم)',
         addonShuttleDesc: 'سيارة خاصة مكيفة (ذهاب فقط — يُنسق الموعد عبر واتساب)',
         lblNotes: 'طلبات خاصة أو موعد الوصول المتوقع',
@@ -1680,8 +1720,8 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
         srvEyebrow: 'Complete Dahab Experience',
         srvTitle: 'Everything from Airport Pickup to the Sea',
         srvDesc: '2Rest Hotel is built for effortless stays in Dahab — diving trips, remote work, or family getaways. Our 24-hour front desk speaks Arabic, English, French, and Hebrew.',
-        srvBreakfastTitle: 'Continental / Halal Breakfast',
-        srvBreakfastDesc: 'American, continental, or halal breakfast served on our sunlit terrace.',
+        srvBreakfastTitle: 'Open Buffet Breakfast',
+        srvBreakfastDesc: 'Open buffet breakfast served on our sunlit terrace.',
         srvShuttleTitle: 'Sharm Airport Transfer',
         srvShuttleDesc: 'Private air-conditioned shuttle (92 km) available for an additional charge.',
         srvToursTitle: 'Tour Desk & Activities',
@@ -1772,7 +1812,7 @@ html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .
         payVoda: '1-night Vodafone Cash deposit + balance on arrival',
         payPending: 'Provisional hold via WhatsApp',
         lblAddons: 'Optional Add-ons',
-        addonBreakfastTitle: 'Daily Breakfast (Continental / American / Halal)',
+        addonBreakfastTitle: 'Daily Open Buffet Breakfast',
         addonShuttleTitle: 'Private Sharm Airport Transfer (92 km)',
         addonShuttleDesc: 'Air-conditioned private car (one-way, coordinated via WhatsApp)',
         lblNotes: 'Special Requests / Arrival Time',
@@ -2886,8 +2926,8 @@ const totalEGP = Number(r.totalEGP) || Math.max(0, (roomSubtotalEGP - discountEG
       const b = getAccurateBookingBreakdown(r, lang);
       const addonsLines = [];
       if (r.breakfast) addonsLines.push(isAr
-        ? `إفطار يومي (${r.guests} نزيل × ${b.nights} ليلة) = ${formatMoney(b.breakfastEGP)}`
-        : `Daily Breakfast (${r.guests} guests × ${b.nights} nights) = ${formatMoney(b.breakfastEGP)}`);
+        ? `إفطار أوبن بوفيه (${r.guests} نزيل × ${b.nights} ليلة) = ${formatMoney(b.breakfastEGP)}`
+        : `Open Buffet Breakfast (${r.guests} guests × ${b.nights} nights) = ${formatMoney(b.breakfastEGP)}`);
       if (r.shuttle) addonsLines.push(isAr
         ? `توصيل خاص من مطار شرم الشيخ = ${formatMoney(b.shuttleEGP)}`
         : `Private Sharm Airport Transfer = ${formatMoney(b.shuttleEGP)}`);
@@ -3074,7 +3114,7 @@ a.remove();
       document.getElementById('v-total').textContent = formatMoney(r.totalEGP);
 
       const addons = [];
-      if (r.breakfast) addons.push(state.lang === 'ar' ? 'إفطار يومي مشمول' : 'Daily Breakfast Included');
+      if (r.breakfast) addons.push(state.lang === 'ar' ? 'إفطار أوبن بوفيه مشمول' : 'Open Buffet Breakfast Included');
       if (r.shuttle) addons.push(state.lang === 'ar' ? 'خدمة نقل من مطار شرم الشيخ' : 'Sharm Airport Transfer');
       if (r.notes) addons.push(r.notes);
       const box = document.getElementById('v-addons-box');
