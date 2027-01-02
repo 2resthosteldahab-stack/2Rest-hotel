@@ -64,7 +64,10 @@
     html { scroll-behavior: smooth; }
     html, body {
       max-width: 100%;
-      overflow-x: hidden;
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
     }
     img, svg, video { max-width: 100%; }
 
@@ -242,6 +245,12 @@
 
   </style>
 <style>#btn-whatsapp-voucher:disabled{opacity:.6}#btn-whatsapp-voucher:disabled::after{content:"… جارٍ التسجيل"}</style>
+<style>
+  /* تمييز خانة وسيلة الدفع: برتقالي قبل الاختيار، وأخضر مزرق بعده */
+  #bk-payment { border: 2px solid #f59e0b; background-color: #fffbeb; }
+  #bk-payment:valid { border-color: #0E9AA7; background-color: #f0fdfa; }
+  label[data-i18n="lblPayment"]::after { content: " *"; color: #dc2626; }
+</style>
 </head>
 <body class="antialiased selection:bg-tealbrand selection:text-white">
 <!-- أنيميشن اللوجو عند فتح الموقع -->
@@ -688,6 +697,7 @@
               <div class="flex justify-between">
                 <span class="text-slate-300" data-i18n="locLangs">لغات الاستقبال</span>
                 <span class="font-bold" data-i18n="locLangsVal">العربية · EN · FR · HE</span>
+                <div class="text-[11px] text-slate-300 text-center mt-2" data-i18n="gmapsRatingNote">تقييم جوجل ماب: 4.9 / 5 (20 تقييماً)</div>
               </div>
             </div>
               <div class="pt-3">
@@ -700,6 +710,7 @@
             </div>
           </div>
         </div>
+      </div>
     </section>
 
     <!-- Footer -->
@@ -794,7 +805,8 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1" data-i18n="lblPayment">طريقة الدفع المفضلة</label>
-            <select id="bk-payment" class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-tealbrand focus:bg-white">
+            <select id="bk-payment" required class="w-full h-10 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-tealbrand focus:bg-white">
+              <option value="" selected disabled data-i18n="paySelect">— اختر وسيلة الدفع —</option>
               <option value="instapay" data-i18n="payInsta">عربون ليلة InstaPay + الباقي عند الوصول</option>
               <option value="vodafone" data-i18n="payVoda">عربون ليلة فودافون كاش + الباقي عند الوصول</option>
             </select>
@@ -852,7 +864,7 @@
             <span id="bk-summary-addons-total" class="font-bold text-navy num"></span>
           </div>
           <div class="flex justify-between text-tealbrand font-bold">
-            <span data-i18n="sumDiscount">خصم الحجز المباشر</span>
+            <span data-i18n="sumDiscount">خصم الحجز المباشر (10%)</span>
             <span id="bk-summary-discount" class="num"></span>
           </div>
           <div class="pt-2.5 mt-1 border-t border-slate-200 flex justify-between items-center text-base font-extrabold text-navy">
@@ -878,7 +890,7 @@
   </div>
 
   <!-- ==================== VOUCHER MODAL ==================== -->
-  <div id="voucher-modal" class="overscroll-contain fixed inset-0 z-[9999] hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop">
+  <div id="voucher-modal" class="overscroll-contain fixed inset-0 z-[9999] hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-xl w-full overflow-hidden sm:my-auto animate-fade max-h-[92vh] overflow-y-auto">
       <div id="voucher-print-area" class="p-6 sm:p-8">
         <div class="flex items-start justify-between border-b-2 border-dashed border-slate-200 pb-5 mb-5">
@@ -977,7 +989,7 @@
           <div class="text-xs font-extrabold text-white">إنستاباي · InstaPay</div>
           <div class="text-[11px] text-slate-300 truncate">باسم: <span class="text-white font-bold">د/ إكرامي سمير</span> · ekramysamir@instapay</div>
         </div>
-        <a href="https://ipn.eg/S/ekramysamir/instapay/5EYLCW" target="_blank" rel="noopener noreferrer"
+        <a href="https://ipn.eg/S/ekramysamir/instapay/5EYLCW" target="_blank" rel="noopener"
            class="shrink-0 px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-[11px] font-bold shadow">
           ادفع الآن
         </a>
@@ -989,7 +1001,7 @@
           <div class="text-xs font-extrabold text-white">فودافون كاش · Vodafone Cash</div>
           <div class="text-[11px] text-slate-300 truncate">الاسم الظاهر عند التحويل: <span class="text-white font-bold">حبيبة إكرامي</span></div>
         </div>
-        <a href="https://vf.eg/vfcash?id=mt&qrId=Eg0rX1" target="_blank" rel="noopener noreferrer"
+        <a href="https://vf.eg/vfcash?id=mt&qrId=Eg0rX1" target="_blank" rel="noopener"
            class="shrink-0 px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-[11px] font-bold shadow">
           ادفع الآن
         </a>
@@ -1011,8 +1023,6 @@
     <div class="text-[10.5px] text-rose-200 bg-rose-500/15 border border-rose-400/30 rounded-lg px-2.5 py-2 leading-relaxed">
       <span class="font-extrabold">تأكد من الاسم قبل التحويل:</span> يجب أن يظهر <span class="font-bold text-white">د/ إكرامي سمير</span> لإنستاباي والحساب البنكي، و<span class="font-bold text-white">حبيبة إكرامي</span> لفودافون كاش.
     </div>
-    </div>
-  </div>
       <div class="px-6 py-4 bg-slate-50 border-t border-slate-200/80 flex flex-wrap gap-2.5 justify-between items-center no-print">
         <div class="flex flex-wrap gap-2">
           <button id="btn-print-voucher" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-tealbrand text-white text-xs font-bold flex items-center gap-1.5 transition-colors">
@@ -1068,6 +1078,7 @@
 
 
 
+</div></div>
 
   <!-- ==================== PRIVACY POLICY MODAL ==================== -->
   <div id="privacy-modal" class="fixed inset-0 z-[85] hidden items-center justify-center bg-slate-950/60 backdrop-blur-sm p-4 no-print" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
@@ -1086,15 +1097,6 @@
   </div>
 
   <script>
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
     // ==================== STATE & GROUNDED DATA ====================
     const IMG_SEA = "https://q-xx.bstatic.com/xdata/images/hotel/1200x630/541498160.jpg?k=3ee6ecdcd8990e00a3853575b5c371222768cf9fc6ff2aa5b73664d96e3dfbd0&o=";
     const IMG_SUITE = "https://cf.bstatic.com/xdata/images/hotel/max1024x768/661439619.jpg?k=b23df7290a58d64aea1b563454ef94cb95d3c7e1bde9ae9b7973582d352e59a5&o=";
@@ -1349,16 +1351,6 @@
 
     const I18N = {
       ar: {
-        galEyebrow: 'صور المطعم والفندق',
-        galTitle: 'مطعم 2Rest مباشرة على البحر',
-        galSub: 'صور حقيقية للمطعم والجلسات الشاطئية والبوفيه — مستقلة عن غرف الإقامة.',
-        gal1Title: 'تراس المطعم الرئيسي على البحر',
-        gal1Desc: 'إطلالة بحرية مفتوحة مع برجولة خشبية وجلسات مريحة.',
-        gal2Title: 'البوفيه المفتوح وقت الغروب',
-        gal2Desc: 'سلطات طازجة وعصائر ومأكولات متنوعة على البحر.',
-        gal3Title: 'جلسات بدوية أصيلة',
-        gal4Title: 'طاولات مباشرة على المياه',
-        gal5Title: 'جلسات استرخاء وقت الأصيل',
         brandSub: 'دهب · جنوب سيناء · تأسس 2023',
         navGuest: 'بوابة الحجز',
         mobHome: 'الرئيسية',
@@ -1483,6 +1475,7 @@
         lblGuestPhone: 'رقم الهاتف / واتساب *',
         lblGuestEmail: 'البريد الإلكتروني',
         lblPayment: 'طريقة الدفع المفضلة',
+        paySelect: '— اختر وسيلة الدفع —',
         payCash: 'الدفع نقداً عند الوصول (الاستقبال)',
         payInsta: 'عربون ليلة InstaPay + الباقي عند الوصول',
         payVoda: 'عربون ليلة فودافون كاش + الباقي عند الوصول',
@@ -1533,16 +1526,6 @@
         }
       },
       en: {
-        galEyebrow: "Restaurant & hotel photos",
-        galTitle: "2Rest restaurant, right on the sea",
-        galSub: "Real photos of the restaurant, beach seating and buffet, separate from the guest rooms.",
-        gal1Title: "Main seafront restaurant terrace",
-        gal1Desc: "Open sea view with a wooden pergola and comfortable seating.",
-        gal2Title: "Open buffet at sunset",
-        gal2Desc: "Fresh salads, juices and a variety of dishes by the sea.",
-        gal3Title: "Authentic Bedouin seating",
-        gal4Title: "Tables right by the water",
-        gal5Title: "Relaxing seating at golden hour",
         brandSub: 'Dahab · South Sinai · Est. 2023',
         navGuest: 'Booking Portal',
         mobHome: 'Home',
@@ -1602,6 +1585,16 @@
         srvCardBadge: 'Rooftop Terrace',
         srvCardTitle: 'Real 2Rest Hotel photo from Booking.com',
         srvCardTag: '24/7',
+        galEyebrow: 'صور المطعم والفندق',
+        galTitle: 'مطعم 2Rest مباشرة على البحر',
+        galSub: 'صور حقيقية للمطعم والجلسات الشاطئية والبوفيه — مستقلة عن غرف الإقامة.',
+        gal1Title: 'تراس المطعم الرئيسي على البحر',
+        gal1Desc: 'إطلالة بحرية مفتوحة مع برجولة خشبية وجلسات مريحة.',
+        gal2Title: 'البوفيه المفتوح وقت الغروب',
+        gal2Desc: 'سلطات طازجة وعصائر ومأكولات متنوعة على البحر.',
+        gal3Title: 'جلسات بدوية أصيلة',
+        gal4Title: 'طاولات مباشرة على المياه',
+        gal5Title: 'جلسات استرخاء وقت الأصيل',
         revEyebrow: 'Verified Guest Feedback',
         revTitle: 'Real Ratings from Booking.com',
         revScoreLabel: 'Very Good',
@@ -1667,6 +1660,7 @@
         lblGuestPhone: 'Phone / WhatsApp *',
         lblGuestEmail: 'Email Address',
         lblPayment: 'Preferred Payment',
+        paySelect: '— Choose a payment method —',
         payCash: 'Cash on arrival (Front desk)',
         payInsta: '1-night InstaPay deposit + balance on arrival',
         payVoda: '1-night Vodafone Cash deposit + balance on arrival',
@@ -1966,11 +1960,6 @@
     // ==================== RENDER FUNCTIONS ====================
 
     // ==================== PHOTO LIGHTBOX VIEWER ====================
-    const BOOKING_COOLDOWN_MS = 30000;
-    const LAST_BOOKING_KEY = '2rest_last_booking_at';
-    let lastBookingAt = 0;
-    try { lastBookingAt = Number(sessionStorage.getItem(LAST_BOOKING_KEY)) || 0; } catch (e) {}
-
     let lbState = { images: [], title: '', idx: 0 };
 
     function renderLightbox() {
@@ -2003,7 +1992,7 @@
           <button type="button" data-lb-idx="${i}" aria-label="View photo ${i + 1}" class="lb-thumb shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border-2 transition-all ${
             i === safeIdx ? 'border-tealbrand-light scale-105 opacity-100' : 'border-transparent opacity-55 hover:opacity-90'
           }">
-            <img src="${escapeHtml(src)}" alt="" class="w-full h-full object-cover"  loading="lazy" decoding="async" />
+            <img src="${src}" alt="" class="w-full h-full object-cover"  loading="lazy" decoding="async" />
           </button>
         `).join('');
         thumbsEl.querySelectorAll('.lb-thumb').forEach(btn => {
@@ -2231,7 +2220,7 @@
           state.roomFilter === c.id
             ? 'bg-navy text-white border-navy shadow-sm'
             : 'bg-white text-slate-600 border-slate-200 hover:border-tealbrand'
-        }">${escapeHtml(c.label)}</button>
+        }">${c.label}</button>
       `).join('');
 
       filterPills.querySelectorAll('.room-pill').forEach(btn => {
@@ -2269,7 +2258,7 @@
         return `
           <article class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm card-hover flex flex-col">
             <div class="relative h-56 overflow-hidden bg-slate-200 group" data-gallery-card="${room.id}">
-              <img id="room-img-${room.id}" data-open-lightbox="${room.id}" data-idx="0" src="${escapeHtml((room.gallery && room.gallery.length) ? room.gallery[0] : room.image)}" data-fallback="${room.category === 'studio' || room.category === 'suite' || room.category === 'triple' ? IMG_FALLBACK_SUITE : IMG_FALLBACK_ROOM}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}" alt="${room.name[state.lang]}" class="w-full h-full object-cover transition-opacity duration-200 cursor-zoom-in relative z-0"  loading="lazy" decoding="async" />
+              <img id="room-img-${room.id}" data-open-lightbox="${room.id}" data-idx="0" src="${(room.gallery && room.gallery.length) ? room.gallery[0] : room.image}" data-fallback="${room.category === 'studio' || room.category === 'suite' || room.category === 'triple' ? IMG_FALLBACK_SUITE : IMG_FALLBACK_ROOM}" onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;this.removeAttribute('data-fallback');}" alt="${room.name[state.lang]}" class="w-full h-full object-cover transition-opacity duration-200 cursor-zoom-in relative z-0"  loading="lazy" decoding="async" />
               <button type="button" data-open-lightbox="${room.id}" aria-label="View photos" class="btn-zoom-room z-20 absolute bottom-3 ${room.gallery && room.gallery.length > 1 ? 'start-16' : 'start-3'} bg-navy/80 hover:bg-tealbrand text-white text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm transition-colors">
                 <i data-lucide="maximize-2" class="w-3 h-3"></i>
                 <span>${state.lang === 'ar' ? 'عرض' : 'View'}</span>
@@ -2303,19 +2292,19 @@
             </div>
 
             <div class="p-5 flex-1 flex flex-col">
-              <h3 class="font-extrabold text-navy text-lg leading-snug">${escapeHtml(room.name[state.lang])}</h3>
+              <h3 class="font-extrabold text-navy text-lg leading-snug">${room.name[state.lang]}</h3>
               <p class="text-xs font-medium text-tealbrand mt-1 flex items-center gap-1.5">
                 <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-                ${escapeHtml(room.view[state.lang])}
+                ${room.view[state.lang]}
               </p>
               <p class="text-xs text-slate-500 mt-1.5 flex items-center gap-1.5">
                 <i data-lucide="bed" class="w-3.5 h-3.5 text-sand"></i>
-                ${escapeHtml(room.beds[state.lang])}
+                ${room.beds[state.lang]}
               </p>
 
               <div class="flex flex-wrap gap-1.5 mt-4">
                 ${room.features[state.lang].slice(0, 5).map(f => `
-                  <span class="text-[11px] font-semibold bg-sand-bg text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200/60">${escapeHtml(f)}</span>
+                  <span class="text-[11px] font-semibold bg-sand-bg text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200/60">${f}</span>
                 `).join('')}
               </div>
 
@@ -2451,7 +2440,7 @@
       bars.innerHTML = CATEGORY_RATINGS.map(c => `
         <div>
           <div class="flex justify-between text-xs font-bold mb-1.5">
-            <span class="text-navy">${escapeHtml(c[state.lang])}</span>
+            <span class="text-navy">${c[state.lang]}</span>
             <span class="text-tealbrand num">${c.score.toFixed(1)}</span>
           </div>
           <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden">
@@ -2471,20 +2460,20 @@
             <div>
               <div class="flex items-start justify-between gap-2 mb-3">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-xl leading-none shrink-0" aria-hidden="true">${escapeHtml(r.flag)}</span>
+                  <span class="text-xl leading-none shrink-0" aria-hidden="true">${r.flag}</span>
                   <div class="min-w-0">
-                    <div class="font-extrabold text-navy text-sm truncate">${escapeHtml(r.name)}</div>
-                    <div class="text-[11px] text-slate-400">${escapeHtml(r.country[state.lang])} · Booking.com</div>
+                    <div class="font-extrabold text-navy text-sm truncate">${r.name}</div>
+                    <div class="text-[11px] text-slate-400">${r.country[state.lang]} · Booking.com</div>
                   </div>
                 </div>
-                <span class="px-2.5 py-1 rounded-xl bg-tealbrand-soft text-tealbrand font-inter font-extrabold text-xs shrink-0">${escapeHtml(r.score)}</span>
+                <span class="px-2.5 py-1 rounded-xl bg-tealbrand-soft text-tealbrand font-inter font-extrabold text-xs shrink-0">${r.score}</span>
               </div>
-              <p dir="${textDir}" class="text-xs sm:text-sm text-slate-700 leading-relaxed">“${escapeHtml(displayText)}”</p>
+              <p dir="${textDir}" class="text-xs sm:text-sm text-slate-700 leading-relaxed">“${displayText}”</p>
             </div>
             ${showTranslateBtn ? `
               <div class="flex items-center justify-between pt-2.5 border-t border-slate-100">
                 <span class="text-[10px] font-semibold text-slate-400">${isTranslated ? 'مترجم إلى العربية' : 'اللغة الأصلية: الإنجليزية'}</span>
-                <button type="button" data-rev-id="${escapeHtml(r.id)}" class="btn-translate-rev inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-tealbrand-soft text-navy hover:text-tealbrand text-[11px] font-bold transition-colors">
+                <button type="button" data-rev-id="${r.id}" class="btn-translate-rev inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-tealbrand-soft text-navy hover:text-tealbrand text-[11px] font-bold transition-colors">
                   <i data-lucide="languages" class="w-3.5 h-3.5"></i>
                   <span>${isTranslated ? 'النص الأصلي' : 'ترجم للعربية'}</span>
                 </button>
@@ -2541,7 +2530,7 @@ const bkCheckIn = (document.getElementById('bk-checkin') && document.getElementB
         return `
           <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${q > 0 ? 'border-tealbrand bg-tealbrand-soft/40' : 'border-slate-200 bg-white'}">
             <div class="min-w-0">
-              <div class="text-xs font-bold text-navy truncate">${escapeHtml(room.name[state.lang])}</div>
+              <div class="text-xs font-bold text-navy truncate">${room.name[state.lang]}</div>
               <div class="text-[10px] text-slate-500 num">${formatMoney(avgRate)} · ${state.lang === 'ar' ? `سعة ${room.maxGuests}` : `fits ${room.maxGuests}`}</div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
@@ -2584,7 +2573,7 @@ const bkCheckIn = (document.getElementById('bk-checkin') && document.getElementB
       document.documentElement.style.overflow = open ? 'hidden' : '';
       document.body.style.overflow = open ? 'hidden' : '';
       const nav = document.getElementById('mobile-bottom-nav');
-      if (nav) nav.style.display = open ? 'none' : '';
+      if (nav) nav.style.display = open ? 'none' : 'flex';
     }
 
     function openBookingModal(roomId) {
@@ -2876,19 +2865,12 @@ a.remove();
     function openVoucherModal(voucherId) {
       const r = state.reservations.find(x => x.id === voucherId);
       if (!r) return;
+      const mobNav = document.getElementById('mobile-bottom-nav');
 
       state.activeVoucherId = voucherId;
       const waBtn = document.getElementById('btn-whatsapp-voucher');
       waBtn.disabled = !!window.__sending && !!(state.reservations.find(x => x.id === voucherId) || {}).sending;
-      try {
-        // نحتفظ بوقت الفتح الأول حتى لا تتجدد مهلة الـ 24 ساعة مع كل إعادة تحميل
-        let openedAt = Date.now();
-        try {
-          const prev = JSON.parse(localStorage.getItem('2rest_open_voucher'));
-          if (prev && prev.id === voucherId && Number(prev.at)) openedAt = Number(prev.at);
-        } catch (e) {}
-        localStorage.setItem('2rest_open_voucher', JSON.stringify({ id: voucherId, at: openedAt }));
-      } catch (e) {}
+      try { localStorage.setItem('2rest_open_voucher', JSON.stringify({ id: voucherId, at: Date.now() })); } catch (e) {}
       const room = getRoomById(r.roomId);
 //updatePaymentGate_(r);
       document.getElementById('v-code').textContent = r.id;
@@ -3031,7 +3013,10 @@ a.remove();
       });
 
       // Booking Modal Events
-      document.getElementById('bk-rooms').addEventListener('change', () => {
+      document.getElementById('bk-rooms').addEventListener('change', (e) => {
+        const room = getRoomById(state.selectedRoomId);
+        const currGuests = Number(document.getElementById('bk-guests').value) || 1;
+        syncBookingGuestOptions(room, Number(e.target.value) || 1, currGuests);
         updateBookingSummary();
       });
 
@@ -3125,14 +3110,6 @@ a.remove();
 
         const submitBtn = e.submitter;
         if (window.__sending) return;
-        const waitMs = BOOKING_COOLDOWN_MS - (Date.now() - lastBookingAt);
-        if (waitMs > 0) {
-          const secs = Math.ceil(waitMs / 1000);
-          showToast(state.lang === 'ar'
-            ? `تم إرسال طلبك للتو. انتظر ${secs} ثانية قبل إرسال حجز جديد`
-            : `Your request was just sent. Wait ${secs}s before booking again`);
-          return;
-        }
         window.__sending = true;
         if (submitBtn) submitBtn.disabled = true;
         // افتح واتساب فوراً داخل نفس الضغطة قبل أي طلب شبكة (علشان المتصفح ما يمنعش الفتح ولا يتأخر)
@@ -3171,12 +3148,10 @@ a.remove();
           syncScrollLock_();
           if (full) loadLivePricesFromSheet();
           showToast(state.lang === 'ar'
-            ? (full ? 'عذراً، الغرف اكتملت في هذه التواريخ' : reply && reply.error === 'busy' ? 'عندك طلبات معلقة كتير، تواصل معنا على واتساب' : `تعذر تسجيل الطلب، حاول مرة أخرى أو تواصل معنا على واتساب (${(reply && reply.error) || 'network'})`)
-            : (full ? 'Sorry, fully booked for these dates' : reply && reply.error === 'busy' ? 'Too many pending requests, please contact us on WhatsApp' : `Could not register your request, please try again or contact us on WhatsApp (${(reply && reply.error) || 'network'})`));
+            ? (full ? 'عذراً، الغرف اكتملت في هذه التواريخ' : 'تعذر تسجيل الطلب، حاول مرة أخرى أو تواصل معنا على واتساب')
+            : (full ? 'Sorry, fully booked for these dates' : 'Could not register your request, please try again or contact us on WhatsApp'));
           return;
         }
-        lastBookingAt = Date.now();
-        try { sessionStorage.setItem(LAST_BOOKING_KEY, String(lastBookingAt)); } catch (e) {}
         newBooking.totalEGP = reply.totalEGP || newBooking.totalEGP;
         saveState();
         document.getElementById('btn-whatsapp-voucher').disabled = false;
@@ -3197,6 +3172,7 @@ a.remove();
         document.getElementById('voucher-modal').classList.add('hidden');
         document.getElementById('voucher-modal').classList.remove('flex');
         syncScrollLock_();
+        const mobNav = document.getElementById('mobile-bottom-nav');
     
       });
 
@@ -3205,10 +3181,6 @@ a.remove();
       document.getElementById('btn-whatsapp-voucher').addEventListener('click', () => {
         const r = state.reservations.find(x => x.id === state.activeVoucherId);
         if (!r) return;
-        const waBtn = document.getElementById('btn-whatsapp-voucher');
-        if (waBtn.disabled) return;
-        waBtn.disabled = true;
-        setTimeout(() => { waBtn.disabled = !!window.__sending && !!r.sending; }, 3000);
         openHotelWhatsAppForBooking(r);
         showToast(state.lang === 'ar' ? 'جارٍ فتح واتساب الفندق لإرسال طلب التأكيد' : 'Opening hotel WhatsApp to request confirmation');
       });
@@ -3249,7 +3221,6 @@ a.remove();
       try {
         const v = JSON.parse(localStorage.getItem('2rest_open_voucher'));
         if (v && Date.now() - v.at < 24 * 3600000) openVoucherModal(v.id);
-        else if (v) localStorage.removeItem('2rest_open_voucher');
       } catch (e) {}
       applyLanguage();
       loadLivePricesFromSheet();
@@ -3257,7 +3228,7 @@ a.remove();
     });
   </script>
         <!-- Mobile Bottom Navigation Bar (Phone App UX) -->
-<nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-[9990] flex lg:hidden items-center justify-around bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
+<nav id="mobile-bottom-nav" style="display:flex;flex-direction:row;align-items:center;justify-content:space-around;" class="fixed bottom-0 inset-x-0 z-[9990] flex items-center justify-around bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
     <button data-mob="home" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-navy font-bold">
       <i data-lucide="home" class="w-5 h-5"></i>
       <span class="text-[10px]" data-i18n="mobHome">الرئيسية</span>
