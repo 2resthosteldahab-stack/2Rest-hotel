@@ -251,6 +251,95 @@ html, body {
   #bk-payment:valid { border-color: #0E9AA7; background-color: #f0fdfa; }
   label[data-i18n="lblPayment"]::after { content: " *"; color: #dc2626; }
 </style>
+<style>
+  #mobile-bottom-nav{--fab:#10B981;position:fixed;z-index:9990;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:460px;height:64px;margin:0 auto;align-items:stretch}
+  #tab-glass,#tab-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  #tab-glass{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+  #tab-line{overflow:visible;filter:drop-shadow(0 6px 14px rgba(11,37,58,.16))}
+  #tab-line path{fill:none;stroke:rgba(255,255,255,.9);stroke-width:1.5}
+  #tab-fab{position:absolute;top:-24px;left:0;width:52px;height:52px;border-radius:50%;background:var(--fab);color:#fff;display:flex;align-items:center;justify-content:center;pointer-events:none;box-shadow:0 8px 18px rgba(16,185,129,.4)}
+  #tab-fab svg{width:23px;height:23px;animation:tabUp .3s ease-out}
+  @keyframes tabUp{from{transform:translateY(14px);opacity:0}}
+  .mob-nav-btn{position:relative;flex:1;display:flex;align-items:center;justify-content:center;color:#94a3b8}
+  .mob-nav-btn svg{width:22px;height:22px;transition:.25s}
+  .mob-nav-btn span{position:absolute;bottom:7px;font-size:10px;font-weight:700;color:#0B253A;opacity:0;transition:.25s}
+  .mob-nav-btn.is-active svg{opacity:0;transform:translateY(-22px)}
+  .mob-nav-btn.is-active span{opacity:1}
+  body{padding-bottom:92px}
+  #toast,#multi-room-bar{bottom:calc(112px + env(safe-area-inset-bottom,0px)) !important}
+</style>
+<style>
+/* ===== الوضع الليلي (للشاشة فقط، الطباعة تبقى فاتحة) ===== */
+@media screen {
+  html.night { color-scheme: dark; }
+  html.night body { background-color:#0A1522; color:#E6EDF7; }
+  html.night .glass-nav { background:rgba(12,24,40,.92); }
+  html.night .bg-white, html.night .bg-white\/95 { background-color:#132338 !important; }
+  html.night .bg-sand-bg, html.night .bg-slate-50, html.night .bg-sand-light { background-color:#0F1D30 !important; }
+  html.night .bg-slate-100, html.night .bg-slate-200, html.night .bg-tealbrand-soft { background-color:#1B2F4A !important; }
+  html.night .bg-amber-50, html.night .bg-amber-50\/80 { background-color:#33280F !important; }
+  html.night .bg-emerald-50 { background-color:#0F2E26 !important; }
+  html.night .text-navy, html.night .text-slate-700, html.night .text-slate-800, html.night .text-slate-900 { color:#E6EDF7 !important; }
+  html.night .text-slate-500, html.night .text-slate-600 { color:#A9B8CC !important; }
+  html.night .text-amber-900, html.night .text-amber-800 { color:#FFD98A !important; }
+  html.night [class*="bg-amber-400"].text-navy, html.night [class*="bg-amber-300"].text-navy { color:#0B253A !important; }
+  html.night [class*="border-slate"], html.night [class*="border-stone"] { border-color:#2A3F5C !important; }
+  html.night input, html.night select, html.night textarea { background-color:#0F1D30; color:#E6EDF7; }
+  html.night #bk-payment { background-color:#33280F; }
+  html.night #bk-payment:valid { background-color:#0F2E2E; }
+  html.night #tab-glass { background:rgba(19,35,56,.75); }
+  html.night #tab-line path { stroke:rgba(255,255,255,.18); }
+  html.night .mob-nav-btn span { color:#E6EDF7; }
+}
+</style>
+<script>try{if(localStorage.getItem('2rest_theme')==='night')document.documentElement.classList.add('night')}catch(e){}</script>
+<style>
+/* ===== أنيميشن زر تأكيد الحجز ===== */
+#cb-wrap { position:relative; display:flex; justify-content:center; }
+/* الزرار: ينكمش لدايرة ويتمدد بنعومة */
+#btn-confirm-booking { transition:width .3s ease, border-radius .3s ease, background-color .3s; }
+#btn-confirm-booking.cb-busy { width:3rem; border-radius:50%; cursor:wait; opacity:1; }
+#btn-confirm-booking.cb-ok { background-color:#059669; }
+.cb-label, .cb-done { display:flex; align-items:center; gap:8px; white-space:nowrap; transition:opacity .15s; }
+.cb-done, .cb-busy .cb-label, .cb-ok .cb-label { display:none; }
+.cb-ok .cb-done { display:flex; }
+/* مسرح الأنيميشن فوق الزرار */
+#cb-stage { position:absolute; left:50%; top:-56px; width:220px; height:110px; transform:translateX(-50%); overflow:visible; pointer-events:none; opacity:0; transition:opacity .2s; }
+#cb-stage.on { opacity:1; }
+#cb-plane { opacity:0; }
+#cb-mail { transform-box:fill-box; transform-origin:center; }
+#cb-flap { transform-origin:186px 70px; transition:transform .25s ease; }
+#cb-flap.open { transform:scaleY(-1); }
+/* الجملة اللي تحت الزرار */
+#cb-msg { text-align:center; font-size:12px; font-weight:700; color:#059669; margin-top:8px; display:none; }
+#cb-msg.on { display:block; }
+</style>
+<style>
+/* ===== تباين الوضع الليلي: عناوين بيضا، نص فاتح، أيقونات تركواز ===== */
+@media screen {
+  html.night { --brand-navy:#E4ECF7; --surface-bg:#08111E; }
+  html.night body { background-color:#08111E; color:#D5E0EF; }
+  html.night .bg-sand-bg, html.night .bg-slate-50, html.night .bg-sand-light { background-color:#0D192B !important; }
+  html.night .bg-white, html.night .bg-white\/95 { background-color:#16263D !important; }
+  html.night .bg-slate-100, html.night .bg-slate-200, html.night .bg-tealbrand-soft { background-color:#213756 !important; }
+  html.night .bg-navy { background-color:#1F4468 !important; }
+  html.night h1, html.night h2, html.night h3, html.night h4 { color:#FFFFFF !important; }
+  html.night .text-navy, html.night .text-slate-700, html.night .text-slate-800, html.night .text-slate-900 { color:#E4ECF7 !important; }
+  html.night .text-slate-500, html.night .text-slate-600 { color:#A8BCD6 !important; }
+  html.night .text-slate-400 { color:#8FA6C4 !important; }
+  html.night .text-tealbrand { color:#3DD6E3 !important; }
+  html.night .text-sand { color:#F2B96B !important; }
+  html.night .text-navy svg.lucide, html.night .text-slate-500 svg.lucide, html.night .text-slate-600 svg.lucide { color:#3DD6E3; }
+  html.night [class*="bg-amber-400"].text-navy, html.night [class*="bg-amber-300"].text-navy { color:#0B253A !important; }
+  html.night [class*="border-slate"], html.night [class*="border-stone"] { border-color:#35507A !important; }
+  html.night input, html.night select, html.night textarea { background-color:#0D192B; color:#FFFFFF; border-color:#4A6894 !important; }
+  html.night ::placeholder { color:#7F96B5; }
+  html.night .mob-nav-btn { color:#A8BCD6; }
+}
+/* ===== انتقال ناعم بين الفاتح والغامق ===== */
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal; }
+html.theme-fade, html.theme-fade *:not(#tab-fab) { transition:background-color .5s, color .5s, border-color .5s !important; }
+</style>
 </head>
 <body class="antialiased selection:bg-tealbrand selection:text-white">
 <!-- أنيميشن اللوجو عند فتح الموقع -->
@@ -322,7 +411,8 @@ html, body {
 
         <!-- Utility Controls -->
         <div class="flex items-center gap-2 shrink-0">
-          <button id="currency-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-tealbrand text-xs font-bold text-navy transition-colors num" title="Switch Currency">
+          <button id="theme-toggle" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" aria-label="الوضع الليلي / Night mode">🌙</button>
+<button id="currency-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-tealbrand text-xs font-bold text-navy transition-colors num" title="Switch Currency">
             EGP
           </button>
           <button id="lang-toggle" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-tealbrand text-xs font-bold text-navy transition-colors">
@@ -881,10 +971,26 @@ html, body {
         </div>
 
         <!-- Submit Button -->
+        <!-- أنيميشن زر التأكيد: المسار + الطيارة + ظرف Gmail -->
+        <div id="cb-wrap">
         <button id="btn-confirm-booking" type="submit" class="w-full h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm transition-colors flex items-center justify-center gap-2 shadow-lg">
-          <i data-lucide="message-circle" class="w-5 h-5"></i>
-          <span data-i18n="btnConfirmBooking">إرسال طلب الحجز عبر واتساب للتأكيد</span>
+          <span class="cb-label"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M2 11 22 2 15 22 11 13Z"/></svg><span data-i18n="btnConfirmBooking">تأكيد الحجز</span></span>
+          <span class="cb-done">✓ <span data-i18n="cbDone">تم استلام حجزك</span></span>
         </button>
+        <svg id="cb-stage" viewBox="0 0 220 110" aria-hidden="true">
+          <path id="cb-trail" fill="none" stroke="#0E9AA7" stroke-width="2" stroke-dasharray="4 5" stroke-linecap="round"/>
+          <g id="cb-mail">
+            <rect x="165" y="68" width="42" height="30" rx="3" fill="#fff" stroke="#cbd5e1"/>
+            <g id="cb-plane"><g transform="translate(-12 -12)" fill="#fff" stroke="#0E9AA7" stroke-width="1"><path d="M2 11 22 2 15 22 11 13Z"/></g></g>
+            <path d="M165 72v23a3 3 0 0 0 3 3h5V76Z" fill="#4285F4"/>
+            <path d="M207 72v23a3 3 0 0 1-3 3h-5V76Z" fill="#34A853"/>
+            <path d="M165 71q0-5 6-3l2 2v8l-8-6Z" fill="#C5221F"/>
+            <path d="M207 71q0-5-6-3l-2 2v8l8-6Z" fill="#FBBC04"/>
+            <path id="cb-flap" d="M167 70l19 15 19-15" fill="none" stroke="#EA4335" stroke-width="6" stroke-linejoin="round"/>
+          </g>
+        </svg>
+        </div>
+        <p id="cb-msg" role="status" data-i18n="cbMsg">وصلنا طلبك على الإيميل، هنكلمك للتأكيد قريب</p>
       </form>
     </div>
   </div>
@@ -1354,7 +1460,7 @@ html, body {
         brandSub: 'دهب · جنوب سيناء · تأسس 2023',
         navGuest: 'بوابة الحجز',
         mobHome: 'الرئيسية',
-        mobRooms: 'الغرف',
+        mobRooms: 'الغرف', mobBook: 'احجز',
         mobReviews: 'التقييمات',
         mobWhatsApp: 'واتساب',
       privacyLink: 'سياسة الخصوصية',
@@ -1492,7 +1598,7 @@ html, body {
         bkWaNotice: 'يتم تأكيد الحجز بعد إرسال طلبك عبر واتساب الفندق (+201070654473) وتلقّي رسالة الرد بالتأكيد من فريق الاستقبال.',
         vWaNote: 'الحجز قيد الانتظار حتى ترسل هذا الفاوتشر عبر واتساب الفندق ويصلك الرد بالتأكيد من الاستقبال.',
         btnReplyConfirm: 'رد بالتأكيد على واتساب النزيل',
-        btnConfirmBooking: 'إرسال طلب الحجز عبر واتساب للتأكيد',
+        btnConfirmBooking: 'تأكيد الحجز', cbDone: 'تم استلام حجزك', cbMsg: 'وصلنا طلبك على الإيميل، هنكلمك للتأكيد قريب',
         voucherAddress: 'شارع المشربة، أمام كافيه المماليك، مدينة دهب، محافظة جنوب سيناء',
         voucherOfficial: 'فاوتشر حجز رسمي',
         vLblGuest: 'اسم النزيل',
@@ -1529,7 +1635,7 @@ html, body {
         brandSub: 'Dahab · South Sinai · Est. 2023',
         navGuest: 'Booking Portal',
         mobHome: 'Home',
-        mobRooms: 'Rooms',
+        mobRooms: 'Rooms', mobBook: 'Book',
         mobReviews: 'Reviews',
         mobWhatsApp: 'WhatsApp',
       privacyLink: 'Privacy Policy',
@@ -1677,7 +1783,7 @@ html, body {
         bkWaNotice: 'Your booking is only confirmed after sending it via the hotel WhatsApp (+201070654473) and receiving a confirmation reply from our front desk.',
         vWaNote: 'Status stays pending until you send this voucher on WhatsApp and receive a confirmation reply from Reception.',
         btnReplyConfirm: 'Reply Confirm to Guest WhatsApp',
-        btnConfirmBooking: 'Send Booking Request via WhatsApp',
+        btnConfirmBooking: 'Confirm Booking', cbDone: 'Booking received', cbMsg: 'We got your request by email and will contact you soon to confirm',
         voucherAddress: 'Al-Mashraba Street, in front of El-Mamalik Cafe, Dahab, South Sinai Governorate',
         voucherOfficial: 'Official Booking Voucher',
         vLblGuest: 'Guest Name',
@@ -2862,6 +2968,71 @@ a.click();
 a.remove();
     }
 
+    // ===== أنيميشن زر تأكيد الحجز =====
+    const cbAnim = (() => {
+      const $ = id => document.getElementById(id);
+      const wait = ms => new Promise(r => setTimeout(r, ms));
+      // مسار القوس: البداية (وسط الزرار) ← نقطة التحكم ← النهاية (جوه الظرف)
+      const P = [[110, 80], [135, -20], [186, 84]];
+      const point = t => [0, 1].map(i => (1 - t) ** 2 * P[0][i] + 2 * (1 - t) * t * P[1][i] + t * t * P[2][i]);
+      // حركة الطيارة ورسم الخط المتقطع وراها
+      const fly = ms => new Promise(done => {
+        const start = performance.now();
+        let d = '';
+        const step = now => {
+          const k = Math.min((now - start) / ms, 1);
+          const t = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+          const [x, y] = point(t), [nx, ny] = point(Math.min(t + .02, 1.02));
+          const angle = Math.atan2(ny - y, nx - x) * 180 / Math.PI + 45;
+          $('cb-plane').setAttribute('transform', `translate(${x} ${y}) rotate(${angle}) scale(${1 - .35 * t})`);
+          d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
+          $('cb-trail').setAttribute('d', d);
+          if (k < 1) requestAnimationFrame(step); else done();
+        };
+        requestAnimationFrame(step);
+      });
+      return {
+        // المرحلة الأولى: دايرة ← طيران ← دخول الظرف ← نطة (حوالي 2.3 ثانية)
+        async play() {
+          const btn = $('btn-confirm-booking');
+          btn.disabled = true;
+          btn.classList.add('cb-busy');
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          await wait(300);
+          $('cb-stage').classList.add('on');
+          $('cb-flap').classList.add('open');
+          await wait(200);
+          $('cb-plane').style.opacity = 1;
+          await fly(1200);
+          $('cb-plane').style.opacity = 0;
+          $('cb-flap').classList.remove('open');
+          await wait(250);
+          $('cb-mail').animate([{ transform: 'translateY(0)' }, { transform: 'translateY(-10px)' }, { transform: 'translateY(0)' }, { transform: 'translateY(-4px)' }, { transform: 'translateY(0)' }], { duration: 350, easing: 'ease-out' });
+          await wait(350);
+        },
+        // المرحلة التانية: أخضر وعلامة صح لمدة 3 ثواني
+        async success() {
+          const btn = $('btn-confirm-booking');
+          $('cb-stage').classList.remove('on');
+          btn.classList.remove('cb-busy');
+          btn.classList.add('cb-ok');
+          $('cb-msg').classList.add('on');
+          await wait(3000);
+        },
+        // الرجوع للحالة الأولى
+        reset() {
+          const btn = $('btn-confirm-booking');
+          btn.classList.remove('cb-busy', 'cb-ok');
+          btn.disabled = false;
+          $('cb-msg').classList.remove('on');
+          $('cb-stage').classList.remove('on');
+          $('cb-flap').classList.remove('open');
+          $('cb-plane').style.opacity = 0;
+          $('cb-trail').setAttribute('d', '');
+        }
+      };
+    })();
+
     function openVoucherModal(voucherId) {
       const r = state.reservations.find(x => x.id === voucherId);
       if (!r) return;
@@ -2962,24 +3133,92 @@ a.remove();
 
       document.getElementById('brand-btn').addEventListener('click', () => switchView('guest'));
 
-      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.mob;
-          document.querySelectorAll('.mob-nav-btn').forEach(b => {
-            b.className = 'mob-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-500 font-semibold';
-          });
-          btn.className = 'mob-nav-btn relative flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-tealbrand font-bold';
-          if (target === 'home') {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          } else if (target === 'rooms') {
-            const el = document.getElementById('rooms-section');
+      // ===== شريط التنقل العائم =====
+      (() => {
+        if (window.lucide) lucide.createIcons();
+        const nav = document.getElementById('mobile-bottom-nav');
+        const glass = document.getElementById('tab-glass');
+        const line = document.querySelector('#tab-line path');
+        const fab = document.getElementById('tab-fab');
+        const tabs = [...nav.querySelectorAll('.mob-nav-btn')];
+        let active = tabs[0], x = 0, v = 0, target = 0, raf = 0, last = 0, back = 0;
+        const draw = () => {
+          const w = nav.clientWidth, H = nav.clientHeight, r = 26;
+          if (!w) return;
+          const d = `M${r} 0 H${Math.max(r, x - 42)} C${x - 26} 0 ${x - 30} 34 ${x} 34 C${x + 30} 34 ${x + 26} 0 ${Math.min(w - r, x + 42)} 0 H${w - r} Q${w} 0 ${w} ${r} V${H - r} Q${w} ${H} ${w - r} ${H} H${r} Q0 ${H} 0 ${H - r} V${r} Q0 0 ${r} 0 Z`;
+          glass.style.clipPath = `path('${d}')`;
+          line.setAttribute('d', d);
+          fab.style.transform = `translateX(${x - 26}px)`;
+        };
+        // spring: stiffness 400, damping 30
+        const step = now => {
+          const dt = Math.min((now - last) / 1000, 0.032); last = now;
+          v += (-400 * (x - target) - 30 * v) * dt; x += v * dt;
+          if (Math.abs(v) < 0.5 && Math.abs(x - target) < 0.5) { x = target; v = 0; raf = 0; }
+          else raf = requestAnimationFrame(step);
+          draw();
+        };
+        const center = () => active.offsetLeft + active.offsetWidth / 2;
+        const select = btn => {
+          active = btn;
+          tabs.forEach(b => b.classList.toggle('is-active', b === btn));
+          fab.innerHTML = btn.querySelector('svg').outerHTML;
+          target = center();
+          if (!raf) { last = performance.now(); raf = requestAnimationFrame(step); }
+        };
+        const snap = () => { x = target = center(); v = 0; draw(); };
+        tabs.forEach(btn => btn.addEventListener('click', () => {
+          const key = btn.dataset.mob, prev = active;
+          clearTimeout(back);
+          select(btn);
+          if (key === 'home') window.scrollTo({ top: 0, behavior: 'smooth' });
+          else if (key === 'rooms' || key === 'reviews') {
+            const el = document.getElementById(key + '-section');
             if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          } else if (target === 'reviews') {
-            const el = document.getElementById('reviews-section');
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            if (key === 'book') openBookingModal();
+            const ret = ['book', 'wa'].includes(prev.dataset.mob) ? tabs[0] : prev;
+            back = setTimeout(() => select(ret), 1200);
           }
-        });
+        }));
+        select(active);
+        snap();
+        new ResizeObserver(snap).observe(nav);
+        new MutationObserver(() => requestAnimationFrame(snap)).observe(document.documentElement, { attributes: true, attributeFilter: ['dir', 'lang'] });
+      })();
+
+      // ===== زر النهار / الليل =====
+      const themeBtn = document.getElementById('theme-toggle');
+      const paintTheme = () => {
+        const night = document.documentElement.classList.contains('night');
+        themeBtn.textContent = night ? '☀️' : '🌙';
+        themeBtn.setAttribute('aria-pressed', night);
+      };
+      const flipTheme = () => {
+        const night = document.documentElement.classList.toggle('night');
+        try { localStorage.setItem('2rest_theme', night ? 'night' : 'day'); } catch (e) {}
+        paintTheme();
+      };
+      themeBtn.addEventListener('click', () => {
+        const root = document.documentElement;
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return flipTheme();
+        // المتصفحات القديمة: تلاشي ألوان بسيط
+        if (!document.startViewTransition) {
+          root.classList.add('theme-fade');
+          flipTheme();
+          setTimeout(() => root.classList.remove('theme-fade'), 550);
+          return;
+        }
+        // دايرة بتكبر من مكان الزرار لحد ما تغطي الصفحة
+        const r = themeBtn.getBoundingClientRect();
+        const x = r.left + r.width / 2, y = r.top + r.height / 2;
+        const end = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        document.startViewTransition(flipTheme).ready.then(() => {
+          root.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${end}px at ${x}px ${y}px)`] },
+            { duration: 700, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' });
+        }).catch(() => {});
       });
+      paintTheme();
 
       document.getElementById('lang-toggle').addEventListener('click', () => {
         state.lang = state.lang === 'ar' ? 'en' : 'ar';
@@ -3121,8 +3360,8 @@ a.remove();
         newBooking.sending = true;
         state.reservations.unshift(newBooking);
         saveState();
-        closeBooking();
-        openVoucherModal(voucherId);
+        // نافذة الحجز تفضل مفتوحة لحد ما الأنيميشن يخلص ورد السيرفر يوصل
+        const flight = cbAnim.play();
 
         let reply = null;
         try {
@@ -3134,11 +3373,13 @@ a.remove();
           });
           reply = await res.json();
         } catch (err) { console.warn(err); }
+        await flight;
         window.__sending = false;
         if (submitBtn) submitBtn.disabled = false;
         delete newBooking.sending;
 
         if (!reply || !reply.ok) {
+          cbAnim.reset();
           const full = reply && reply.error === 'full';
           state.reservations = state.reservations.filter(x => x !== newBooking);
           saveState();
@@ -3154,6 +3395,12 @@ a.remove();
         }
         newBooking.totalEGP = reply.totalEGP || newBooking.totalEGP;
         saveState();
+        window.__sending = true;
+        await cbAnim.success();
+        window.__sending = false;
+        cbAnim.reset();
+        closeBooking();
+        openVoucherModal(voucherId);
         document.getElementById('btn-whatsapp-voucher').disabled = false;
         document.getElementById('booking-form').reset();
         state.roomCart = {};
@@ -3228,24 +3475,13 @@ a.remove();
     });
   </script>
         <!-- Mobile Bottom Navigation Bar (Phone App UX) -->
-<nav id="mobile-bottom-nav" style="display:flex;flex-direction:row;align-items:center;justify-content:space-around;" class="fixed bottom-0 inset-x-0 z-[9990] flex items-center justify-around bg-white/95 backdrop-blur-md border-t border-slate-200/90 px-2 py-1.5 shadow-[0_-4px_20px_rgba(11,37,58,0.06)]">
-    <button data-mob="home" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-navy font-bold">
-      <i data-lucide="home" class="w-5 h-5"></i>
-      <span class="text-[10px]" data-i18n="mobHome">الرئيسية</span>
-    </button>
-    <button data-mob="rooms" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-500 font-semibold">
-      <i data-lucide="bed-double" class="w-5 h-5"></i>
-      <span class="text-[10px]" data-i18n="mobRooms">الغرف</span>
-    </button>
-    <button data-mob="reviews" class="mob-nav-btn flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-slate-500 font-semibold">
-      <i data-lucide="star" class="w-5 h-5"></i>
-      <span class="text-[10px]" data-i18n="mobReviews">التقييمات</span>
-    </button>
-    <a id="mob-whatsapp-link" href="https://wa.me/201070654473" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl text-emerald-600 font-bold">
-      <i data-lucide="message-circle" class="w-5 h-5"></i>
-      <span class="text-[10px]" data-i18n="mobWhatsApp">واتساب</span>
-    </a>
-  </nav>
+<nav id="mobile-bottom-nav" style="display:flex"><div id="tab-glass"></div><svg id="tab-line" aria-hidden="true"><path/></svg><div id="tab-fab" aria-hidden="true"></div>
+<button type="button" data-mob="home" class="mob-nav-btn"><i data-lucide="home"></i><span data-i18n="mobHome">الرئيسية</span></button>
+<button type="button" data-mob="rooms" class="mob-nav-btn"><i data-lucide="bed-double"></i><span data-i18n="mobRooms">الغرف</span></button>
+<button type="button" data-mob="book" class="mob-nav-btn"><i data-lucide="calendar-plus"></i><span data-i18n="mobBook">احجز</span></button>
+<button type="button" data-mob="reviews" class="mob-nav-btn"><i data-lucide="star"></i><span data-i18n="mobReviews">التقييمات</span></button>
+<a id="mob-whatsapp-link" data-mob="wa" href="https://wa.me/201070654473" target="_blank" rel="noopener noreferrer" class="mob-nav-btn"><i data-lucide="message-circle"></i><span data-i18n="mobWhatsApp">واتساب</span></a>
+</nav>
         <!-- ==================== FULL-SCREEN PHOTO LIGHTBOX MODAL ==================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-[90] hidden flex-col bg-slate-950/95 backdrop-blur-md no-print" role="dialog" aria-modal="true" aria-label="Photo Viewer">
     <!-- Top bar -->
